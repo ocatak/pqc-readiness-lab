@@ -1,0 +1,8 @@
+# Generated lab PKI (private keys stay local)
+ca/out/
+
+# Checker output
+results/*.json
+
+.DS_Store
+__pycache__/

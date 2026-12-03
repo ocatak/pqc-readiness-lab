@@ -1,0 +1,25 @@
+# Ground truth for source-code / configuration scanners (code-samples/).
+# planted: quantum-vulnerable usages a scanner should report (matched by file + algorithm family)
+# clean:   PQ-safe code a scanner must NOT report as quantum-vulnerable (false alarm if it does)
+#
+# Families: RSA, ECDSA, ECDH, DH, TLS-KEX (TLS config pinned to classical key exchange)
+
+planted:
+  - {id: PY-RSA,            file: python/legacy_crypto.py,   family: RSA}
+  - {id: PY-ECDH,           file: python/legacy_crypto.py,   family: ECDH}
+  - {id: JAVA-RSA,          file: java/LegacyCrypto.java,    family: RSA}
+  - {id: JAVA-ECDSA,        file: java/LegacyCrypto.java,    family: ECDSA}
+  - {id: JAVA-DH,           file: java/LegacyCrypto.java,    family: DH}
+  - {id: GO-RSA,            file: go/legacy.go,              family: RSA}
+  - {id: GO-ECDSA,          file: go/legacy.go,              family: ECDSA}
+  - {id: JS-RSA,            file: javascript/legacy.js,      family: RSA}
+  - {id: JS-ECDH,           file: javascript/legacy.js,      family: ECDH}
+  - {id: CFG-TLS-CLASSICAL, file: config/nginx-ssl.conf,     family: TLS-KEX}
+
+clean:
+  - {file: python/pq_ready.py, note: "AES-256-GCM and SHA3-256 only"}
+  - {file: go/legacy.go, pattern: "mlkem", note: "crypto/mlkem ML-KEM-768 is post-quantum"}
+
+# Not scored: classically weak but not a quantum issue (a scanner may or may not report it)
+informational:
+  - {id: PY-MD5, file: python/legacy_crypto.py, family: MD5}

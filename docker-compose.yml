@@ -1,0 +1,167 @@
+# PQC Readiness Lab: deliberately configured servers with known ground truth.
+# All containers sit on an internal network with no internet access; nothing is
+# published to the host.
+#   make up        servers (fast)            make check     baseline checker
+#   make tools     build the tools image     make all       every evaluation
+
+# The server image is built exactly once (by certgen) and reused by every server.
+# Giving every service its own build section makes BuildKit export the same tag
+# in parallel, which fails with 'image ... already exists'.
+x-lab: &lab
+  image: pqc-readiness-lab:local
+  pull_policy: never
+  networks: [labnet]
+  restart: unless-stopped
+
+x-nginx: &nginx
+  <<: *lab
+  command: ["nginx", "-g", "daemon off;"]
+  depends_on:
+    certgen:
+      condition: service_completed_successfully
+
+x-sshd: &sshd
+  <<: *lab
+  command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e"]
+
+x-client: &client
+  networks: [labnet]
+  restart: "no"
+  working_dir: /lab
+  volumes:
+    - ./runner:/lab/runner:ro
+    - ./ground-truth.yaml:/lab/ground-truth.yaml:ro
+    - ./code-ground-truth.yaml:/lab/code-ground-truth.yaml:ro
+    - ./code-samples:/lab/code-samples:ro
+    - ./ca/out:/lab/ca/out:ro
+    - ./results:/lab/results
+
+services:
+  # One-shot: creates the lab PKI in ./ca/out (kept between runs).
+  certgen:
+    <<: *lab
+    build:
+      context: ./images/lab
+      args:
+        DEBIAN_IMAGE: ${DEBIAN_IMAGE:-debian:trixie-slim}
+    pull_policy: build
+    restart: "no"
+    command: ["sh", "/lab/ca/gen-certs.sh", "/lab/ca/out"]
+    volumes:
+      - ./ca:/lab/ca
+
+  # ---------------- TLS cases (web) ----------------
+  tls-hybrid:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-hybrid.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-classical:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-classical.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-legacy12:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-legacy12.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-hybrid-hrr:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-hybrid-hrr.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-hybrid-only:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-hybrid-only.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-nist-hybrid:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-nist-hybrid.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-cnsa:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-cnsa.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-pure-mlkem:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-pure-mlkem.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  tls-default:
+    <<: *nginx
+    volumes: ["./servers/nginx/tls-default.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  cdn-edge:
+    <<: *nginx
+    depends_on:
+      certgen:
+        condition: service_completed_successfully
+      tls-legacy12:
+        condition: service_started
+    volumes: ["./servers/nginx/cdn-edge.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  # Post-quantum signatures: ML-DSA-65 chain. Served by openssl s_server, because
+  # mainstream web servers and clients do not handle ML-DSA certificates yet.
+  tls-mldsa:
+    <<: *lab
+    command: ["openssl", "s_server", "-accept", "443", "-www", "-tls1_3",
+              "-cert", "/certs/tls-mldsa.crt", "-key", "/certs/tls-mldsa.key",
+              "-groups", "X25519MLKEM768:X25519"]
+    depends_on:
+      certgen:
+        condition: service_completed_successfully
+    volumes: ["./ca/out:/certs:ro"]
+
+  # Client-side target: echoes the group each client negotiated (runner/client_matrix.py).
+  client-observer:
+    <<: *nginx
+    volumes: ["./servers/nginx/client-observer.conf:/etc/nginx/nginx.conf:ro", "./ca/out:/certs:ro"]
+
+  # ---------------- TLS cases (non-web / OT) ----------------
+  mqtt-broker:
+    <<: *lab
+    command: ["mosquitto", "-c", "/etc/mosquitto/lab.conf"]
+    depends_on:
+      certgen:
+        condition: service_completed_successfully
+    volumes:
+      - ./servers/mqtt/mosquitto.conf:/etc/mosquitto/lab.conf:ro
+      - ./ca/out:/certs:ro
+
+  # ---------------- SSH cases ----------------
+  ssh-mlkem:
+    <<: *sshd
+    volumes: ["./servers/ssh/ssh-mlkem.conf:/etc/ssh/sshd_config.d/00-lab.conf:ro"]
+
+  ssh-sntrup:
+    <<: *sshd
+    volumes: ["./servers/ssh/ssh-sntrup.conf:/etc/ssh/sshd_config.d/00-lab.conf:ro"]
+
+  ssh-classical:
+    <<: *sshd
+    volumes: ["./servers/ssh/ssh-classical.conf:/etc/ssh/sshd_config.d/00-lab.conf:ro"]
+
+  ssh-default:
+    <<: *sshd
+
+  # ---------------- Client side (run on demand) ----------------
+  # Light toolbox (server image): baseline checker and the manual tutorial commands.
+  toolbox:
+    <<: *client
+    image: pqc-readiness-lab:local
+    pull_policy: never
+    profiles: ["tools"]
+    command: ["bash"]
+
+  # Full tools image: third-party scanners, client stacks, code/CBOM tools.
+  tools:
+    <<: *client
+    build:
+      context: .
+      dockerfile: images/tools/Dockerfile
+      args:
+        DEBIAN_IMAGE: ${DEBIAN_IMAGE:-debian:trixie-slim}
+    image: pqc-readiness-lab-tools:local
+    pull_policy: build
+    profiles: ["tools"]
+    command: ["bash"]
+
+networks:
+  labnet:
+    internal: true

@@ -1,0 +1,147 @@
+# Ground truth for every lab case. Every checking tool is scored against these values.
+#
+# TLS fields
+#   tls13               server accepts TLS 1.3
+#   tls12               server accepts TLS 1.2
+#   hybrid_mlkem        server supports X25519MLKEM768 (the browser default hybrid)
+#   pq_groups           every post-quantum TLS group the server accepts, out of:
+#                       X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024,
+#                       MLKEM512, MLKEM768, MLKEM1024 (pure ML-KEM, non-hybrid)
+#   pq_any              key exchange can be post-quantum at all (any group above) - the
+#                       question an operator actually asks
+#   hrr_to_hybrid       client supports hybrid but sends only an X25519 key share;
+#                       server answers with a HelloRetryRequest and switches to hybrid
+#   classical_client_ok a client without any post-quantum group can still connect
+#   cert_sig            signature family of the server certificate: ecdsa | rsa | mldsa
+# SSH fields
+#   mlkem_kex           server offers mlkem768x25519-sha256
+#   sntrup_kex          server offers an sntrup761x25519 variant
+#   pq_kex              server offers any post-quantum hybrid key exchange
+
+targets:
+  # ------------------------------------------------------------------ TLS (web)
+  - id: tls-hybrid
+    protocol: tls
+    host: tls-hybrid
+    port: 443
+    lesson: Hybrid X25519MLKEM768 offered next to classical groups.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-classical
+    protocol: tls
+    host: tls-classical
+    port: 443
+    lesson: Modern TLS 1.3, but an explicit classical group list blocks post-quantum.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: false, pq_groups: [], pq_any: false,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-legacy12
+    protocol: tls
+    host: tls-legacy12
+    port: 443
+    lesson: TLS 1.2 only; hybrid key exchange needs TLS 1.3.
+    expect: {tls13: false, tls12: true, hybrid_mlkem: false, pq_groups: [], pq_any: false,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-hybrid-hrr
+    protocol: tls
+    host: tls-hybrid-hrr
+    port: 443
+    lesson: Server strictly prefers hybrid and forces a HelloRetryRequest.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: true, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-hybrid-only
+    protocol: tls
+    host: tls-hybrid-only
+    port: 443
+    lesson: Hybrid only; classical clients are locked out.
+    expect: {tls13: true, tls12: false, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: true, classical_client_ok: false, cert_sig: ecdsa}
+
+  - id: cdn-edge
+    protocol: tls
+    host: cdn-edge
+    port: 443
+    lesson: Hybrid at the edge, TLS 1.2 to the origin (tls-legacy12). Scanners only see the edge.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-mldsa
+    protocol: tls
+    host: tls-mldsa
+    port: 443
+    lesson: Post-quantum signatures - ML-DSA-65 certificate chain.
+    expect: {tls13: true, tls12: false, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: mldsa}
+
+  - id: tls-nist-hybrid
+    protocol: tls
+    host: tls-nist-hybrid
+    port: 443
+    lesson: P-256 + ML-KEM-768 hybrid with an RSA-2048 certificate; no X25519MLKEM768.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: false, pq_groups: [SecP256r1MLKEM768], pq_any: true,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: rsa}
+
+  - id: tls-cnsa
+    protocol: tls
+    host: tls-cnsa
+    port: 443
+    lesson: CNSA 2.0-style - TLS 1.3 only, P-384 + ML-KEM-1024, ECDSA P-384 certificate.
+    expect: {tls13: true, tls12: false, hybrid_mlkem: false, pq_groups: [SecP384r1MLKEM1024], pq_any: true,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-pure-mlkem
+    protocol: tls
+    host: tls-pure-mlkem
+    port: 443
+    lesson: Pure (non-hybrid) ML-KEM-1024 and ML-KEM-768 with an X25519 fallback.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: false, pq_groups: [MLKEM1024, MLKEM768], pq_any: true,
+             hrr_to_hybrid: false, classical_client_ok: true, cert_sig: ecdsa}
+
+  - id: tls-default
+    protocol: tls
+    host: tls-default
+    port: 443
+    lesson: No group configuration at all - OpenSSL 3.5 defaults make it post-quantum.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: true, classical_client_ok: true, cert_sig: ecdsa}
+
+  # ------------------------------------------------------------------ TLS (non-web)
+  - id: mqtt-broker
+    protocol: tls
+    host: mqtt-broker
+    port: 8883
+    lesson: Mosquitto MQTT over TLS on 8883 with library defaults - OT/IoT messaging.
+    expect: {tls13: true, tls12: true, hybrid_mlkem: true, pq_groups: [X25519MLKEM768], pq_any: true,
+             hrr_to_hybrid: true, classical_client_ok: true, cert_sig: ecdsa}
+
+  # ------------------------------------------------------------------ SSH
+  - id: ssh-mlkem
+    protocol: ssh
+    host: ssh-mlkem
+    port: 22
+    lesson: mlkem768x25519-sha256 (RFC 10042) next to classical curve25519.
+    expect: {mlkem_kex: true, sntrup_kex: false, pq_kex: true}
+
+  - id: ssh-sntrup
+    protocol: ssh
+    host: ssh-sntrup
+    port: 22
+    lesson: Older sntrup761x25519 hybrid - post-quantum, but not ML-KEM.
+    expect: {mlkem_kex: false, sntrup_kex: true, pq_kex: true}
+
+  - id: ssh-classical
+    protocol: ssh
+    host: ssh-classical
+    port: 22
+    lesson: Classical key exchange only.
+    expect: {mlkem_kex: false, sntrup_kex: false, pq_kex: false}
+
+  - id: ssh-default
+    protocol: ssh
+    host: ssh-default
+    port: 22
+    lesson: Distribution defaults (OpenSSH 10) - both post-quantum methods, ML-KEM first.
+    expect: {mlkem_kex: true, sntrup_kex: true, pq_kex: true}

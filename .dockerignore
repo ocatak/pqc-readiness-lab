@@ -1,0 +1,5 @@
+# Keep private keys, results and git history out of build contexts
+.git
+ca/out
+results
+**/__pycache__
