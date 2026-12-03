@@ -1,0 +1,61 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:116e9a84-cd3b-427b-833e-fdc0a5b96dfd",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T13:26:04.819Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qProbe",
+          "version": "qprobe 0.12.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "root",
+      "name": "ssh-mlkem:22, ssh-sntrup:22, ssh-classical:22, ssh-default:22"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:2c7075c63fd2effd",
+      "name": "ECDH (key-agree)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "ECDH",
+          "executionEnvironment": "software-plain-ram",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "quantakrypto:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantakrypto:harvestNowDecryptLater",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ssh-classical:22:1",
+            "additionalContext": "CWE-327"
+          }
+        ]
+      }
+    }
+  ]
+}

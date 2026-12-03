@@ -1,0 +1,9 @@
+# Real clients measured with the lab's expose mode (make expose / make observer-log),
+# MacBook, macOS 26, 3 Dec 2026. Server: client-observer (accepts all PQ and classical groups).
+# Add the OpenSSH row only after confirming it in the observer log.
+client,library,negotiated,post_quantum
+Safari,Apple system TLS,X25519MLKEM768,yes
+Chrome,BoringSSL,X25519MLKEM768,yes
+Opera,BoringSSL,X25519MLKEM768,yes
+curl 8.7.1 (system),LibreSSL 3.3.6,X25519,no
+Python 3 (conda),OpenSSL 3.2.1,X25519,no

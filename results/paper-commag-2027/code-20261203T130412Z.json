@@ -1,0 +1,121 @@
+{
+  "timestamp_utc": "20261203T130412Z",
+  "scanners": {
+    "qscan": {
+      "version": "0.12.0",
+      "recall": 1.0,
+      "hits": [
+        "PY-RSA",
+        "PY-ECDH",
+        "JAVA-RSA",
+        "JAVA-ECDSA",
+        "JAVA-DH",
+        "GO-RSA",
+        "GO-ECDSA",
+        "JS-RSA",
+        "JS-ECDH",
+        "CFG-TLS-CLASSICAL"
+      ],
+      "missed": [],
+      "false_alarms": [],
+      "findings": [
+        {
+          "file": "config/nginx-ssl.conf",
+          "line": 6,
+          "rule": "proxy-nginx-tls",
+          "algorithm": "unknown",
+          "category": "key-exchange",
+          "family": "TLS-KEX"
+        },
+        {
+          "file": "config/nginx-ssl.conf",
+          "line": 7,
+          "rule": "proxy-nginx-tls",
+          "algorithm": "unknown",
+          "category": "key-exchange",
+          "family": "TLS-KEX"
+        },
+        {
+          "file": "go/legacy.go",
+          "line": 13,
+          "rule": "go-rsa-keygen",
+          "algorithm": "RSA",
+          "category": "kem",
+          "family": "RSA"
+        },
+        {
+          "file": "go/legacy.go",
+          "line": 16,
+          "rule": "go-ecdsa",
+          "algorithm": "ECDSA",
+          "category": "signature",
+          "family": "ECDSA"
+        },
+        {
+          "file": "java/LegacyCrypto.java",
+          "line": 10,
+          "rule": "java-rsa",
+          "algorithm": "RSA",
+          "category": "kem",
+          "family": "RSA"
+        },
+        {
+          "file": "java/LegacyCrypto.java",
+          "line": 17,
+          "rule": "java-ecdsa-sign",
+          "algorithm": "ECDSA",
+          "category": "signature",
+          "family": "ECDSA"
+        },
+        {
+          "file": "java/LegacyCrypto.java",
+          "line": 25,
+          "rule": "java-dh",
+          "algorithm": "DH",
+          "category": "key-exchange",
+          "family": "DH"
+        },
+        {
+          "file": "javascript/legacy.js",
+          "line": 6,
+          "rule": "node-crypto-keygen",
+          "algorithm": "RSA",
+          "category": "kem",
+          "family": "RSA"
+        },
+        {
+          "file": "javascript/legacy.js",
+          "line": 11,
+          "rule": "node-crypto-ecdh",
+          "algorithm": "ECDH",
+          "category": "key-exchange",
+          "family": "ECDH"
+        },
+        {
+          "file": "python/legacy_crypto.py",
+          "line": 8,
+          "rule": "python-rsa-keygen",
+          "algorithm": "RSA",
+          "category": "kem",
+          "family": "RSA"
+        },
+        {
+          "file": "python/legacy_crypto.py",
+          "line": 17,
+          "rule": "python-ec-keygen",
+          "algorithm": "ECDH",
+          "category": "key-exchange",
+          "family": "ECDH"
+        },
+        {
+          "file": "python/legacy_crypto.py",
+          "line": 18,
+          "rule": "python-ecdh",
+          "algorithm": "ECDH",
+          "category": "key-exchange",
+          "family": "ECDH"
+        }
+      ]
+    }
+  }
+}
