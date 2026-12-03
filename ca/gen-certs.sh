@@ -10,7 +10,17 @@ mkdir -p "$OUT"
 cd "$OUT"
 
 ECDSA_HOSTS="tls-hybrid tls-classical tls-legacy12 tls-hybrid-hrr tls-hybrid-only cdn-edge
-             tls-pure-mlkem tls-default mqtt-broker client-observer"
+             tls-pure-mlkem tls-default mqtt-broker client-observer custom"
+# Extra names for client-observer when it is exposed to real devices (make observer-cert),
+# e.g. OBSERVER_SANS="IP:192.168.1.20,DNS:pqclab.local"
+OBSERVER_SANS="${OBSERVER_SANS:-}"
+
+san_extra() {
+  case "$1" in
+    client-observer) printf ',DNS:localhost,IP:127.0.0.1%s' "${OBSERVER_SANS:+,$OBSERVER_SANS}" ;;
+    custom) printf ',DNS:*.custom.lab' ;;   # test-config cases run as <name>.custom.lab
+  esac
+}
 P384_HOSTS="tls-cnsa"
 RSA_HOSTS="tls-nist-hybrid"
 MLDSA_HOSTS="tls-mldsa"
@@ -21,7 +31,7 @@ ext_file() {
 basicConstraints=critical,CA:FALSE
 keyUsage=critical,${2:-digitalSignature}
 extendedKeyUsage=serverAuth
-subjectAltName=DNS:$1
+subjectAltName=DNS:$1$(san_extra "$1")
 EOF
 }
 

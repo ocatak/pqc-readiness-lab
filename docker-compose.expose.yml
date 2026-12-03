@@ -22,7 +22,7 @@ services:
     image: pqc-readiness-lab:local
     pull_policy: never
     restart: unless-stopped
-    command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e -o LogLevel=DEBUG1"]
+    command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e -o LogLevel=DEBUG1 -o PerSourcePenalties=no -o MaxStartups=1000 -o LoginGraceTime=15"]
     networks:
       labnet: {}
       edge: {}

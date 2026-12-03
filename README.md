@@ -37,6 +37,16 @@ Author: Ferhat Özgur Catak, University of Stavanger
 | `make code` | Does a code scanner find planted quantum-vulnerable crypto? (qscan) | `results/code-*.md` |
 | `make cbom` | Tools working together: one combined CBOM (qprobe + CBOMkit-theia + qscan) | `results/cbom-*/` |
 
+## Testing your own systems
+
+| Command | Use |
+|---|---|
+| `make test-config CONFIG=/path/to/nginx.conf` | Run your own nginx, sshd or Mosquitto settings in the lab and see if they are post-quantum (`TOOLS=1` also runs every tool) |
+| `make expose` / `make observer-log` | Let real clients and devices connect to the TLS (8443) and SSH (2222) observers and log which key exchange each negotiates |
+| `make observer-cert SANS="IP:..."` | Add the address devices use to the observer certificate |
+
+See `tutorial/05-test-your-own-systems.md` and the examples in `examples/configs/`.
+
 ## Quick start
 
 Requirements: Docker with Compose v2 (Docker Desktop on macOS/Windows works; arm64 and amd64).
@@ -54,6 +64,7 @@ make down
 
 ```
 docker-compose.yml     all services (servers, toolbox, tools)
+docker-compose.expose.yml  expose mode for the client observers
 ground-truth.yaml      expected result for every server case
 code-ground-truth.yaml planted findings for code scanners
 images/lab/            server image: Debian 13, OpenSSL 3.5, OpenSSH 10, nginx, Mosquitto
@@ -61,9 +72,12 @@ images/tools/          tools image: all third-party tools and client stacks, ver
 ca/gen-certs.sh        lab PKI: ECDSA CA (P-256, P-384, RSA leaves) and ML-DSA-65 CA
 servers/               nginx, sshd and Mosquitto configs, one per case
 clients/               Go and Java test clients (library defaults)
+scripts/               host helpers: test_config.py (your configs), observer_log.py (your clients)
+examples/configs/      sample real-world configs for make test-config
 code-samples/          source files with planted quantum-vulnerable crypto
 runner/                checker, tool adapters, evaluations, CBOM pipeline
-tutorial/              01 manual checks, 02 tool comparison, 03 client side, 04 code and CBOM
+tutorial/              01 manual checks, 02 tool comparison, 03 client side, 04 code and CBOM,
+                       05 testing your own systems
 docs/tool-landscape.md survey of PQC migration tools, libraries and standards
 results/               output of every run
 ```

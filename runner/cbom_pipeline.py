@@ -21,6 +21,11 @@ from pathlib import Path
 import labcore as lc
 
 PQ_SAFE_HINTS = ("ML-KEM", "MLKEM", "ML-DSA", "MLDSA", "SLH-DSA", "AES-256", "SHA3", "SHA-384", "SHA-512")
+# Public-key algorithms broken by a cryptographically relevant quantum computer (Shor).
+VULNERABLE_HINTS = ("RSA", "ECDSA", "ECDH", "DH", "DSA", "X25519", "X448", "ED25519", "ED448",
+                    "SECP", "P-256", "P-384", "P-521", "PRIME256")
+# Hashes and symmetric ciphers: Grover only halves the security level; not a migration item.
+SYMMETRIC_HINTS = ("SHA", "AES", "CHACHA", "HMAC", "POLY1305")
 
 
 def components(path: Path) -> list[dict]:
@@ -31,12 +36,34 @@ def components(path: Path) -> list[dict]:
 
 
 def summarise(comps: list[dict]) -> list[str]:
+    """Count assets by type, name and posture. Certificates are classified by the algorithm
+    they reference (signature or public key), never by their name."""
+    by_ref = {c.get("bom-ref"): c for c in comps if c.get("bom-ref")}
+
+    def posture_of(name: str) -> str:
+        n = name.upper().replace("_", "-")
+        if any(h in n for h in PQ_SAFE_HINTS):
+            return "PQ-safe"
+        if any(h in n for h in VULNERABLE_HINTS):
+            return "quantum-vulnerable"
+        if any(h in n for h in SYMMETRIC_HINTS):
+            return "symmetric/hash (not affected by Shor)"
+        return "unknown"
+
     rows = Counter()
     for c in comps:
         cp = c.get("cryptoProperties") or {}
-        name = c.get("name", "?")
-        safe = any(h in name.upper().replace("_", "-") for h in PQ_SAFE_HINTS)
-        rows[(cp.get("assetType", c.get("type", "?")), name, "PQ-safe" if safe else "quantum-vulnerable")] += 1
+        kind, name = cp.get("assetType", c.get("type", "?")), c.get("name", "?")
+        if kind == "certificate":
+            props = cp.get("certificateProperties") or {}
+            refs = [props.get("signatureAlgorithmRef"), props.get("subjectPublicKeyRef")]
+            algs = [by_ref[r].get("name", "") for r in refs if r in by_ref]
+            posture = posture_of(" ".join(algs) if algs else name)
+            if algs and posture != "PQ-safe" and any("ML-DSA" in a.upper() for a in algs):
+                posture = "PQ-safe"
+        else:
+            posture = posture_of(name)
+        rows[(kind, name, posture)] += 1
     return [f"| {a} | {n} | {s} | {k} |" for (a, n, s), k in sorted(rows.items())]
 
 

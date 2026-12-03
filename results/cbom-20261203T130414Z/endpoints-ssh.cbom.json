@@ -1,0 +1,24 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:424abf15-d102-43be-89a9-d4a7fa0c250a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T13:04:18.548Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qProbe",
+          "version": "qprobe 0.12.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "root",
+      "name": "ssh-mlkem:22, ssh-sntrup:22, ssh-classical:22, ssh-default:22"
+    }
+  },
+  "components": []
+}

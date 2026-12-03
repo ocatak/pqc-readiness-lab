@@ -6,6 +6,7 @@ and .md (summary, tool x field accuracy, case x tool matrix, every wrong answer)
 
   python3 runner/evaluate_tools.py                    # all tools, all cases
   python3 runner/evaluate_tools.py --tools pqcscan sslyze --only tls-cnsa tls-pure-mlkem
+  python3 runner/evaluate_tools.py --target mysrv=mysrv:443:tls   # what each tool says, unscored
 """
 from __future__ import annotations
 
@@ -116,6 +117,35 @@ def markdown(report, targets) -> str:
     return "\n".join(L)
 
 
+def markdown_unscored(report, targets) -> str:
+    """For servers without ground truth: what each tool reports, side by side."""
+    tools = {n: t for n, t in report["tools"].items() if t.get("available")}
+    L = [f"# What each tool reports - {report['timestamp_utc']}", "",
+         "No ground truth: compare the tools with each other and with the baseline "
+         "(the baseline is 108/108 correct on the lab's reference cases).", ""]
+    for t in targets:
+        fields = lc.TLS_FIELDS if t["protocol"] == "tls" else lc.SSH_FIELDS
+        names = [n for n, d in tools.items() if any(r["id"] == t["id"] and r.get("applicable")
+                                                    for r in d["results"])]
+        L += [f"## {t['id']} ({t['host']}:{t['port']}, {t['protocol']})", "",
+              "| Field | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+        for f in fields:
+            cells = []
+            for n in names:
+                r = next(x for x in tools[n]["results"] if x["id"] == t["id"])
+                v = lc.derive(r.get("observed") or {}).get(f)
+                cells.append("-" if v is None else (", ".join(v) or "none") if isinstance(v, list) else str(v))
+            vals = {c for c in cells if c != "-"}
+            mark = " **(tools disagree)**" if len(vals) > 1 else ""
+            L.append(f"| {f}{mark} | " + " | ".join(cells) + " |")
+        errs = [(n, r["error"]) for n in names for r in tools[n]["results"]
+                if r["id"] == t["id"] and r.get("error")]
+        if errs:
+            L += [""] + [f"- **{n}**: {e}" for n, e in errs]
+        L.append("")
+    return "\n".join(L)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ground-truth", default="/lab/ground-truth.yaml")
@@ -126,9 +156,12 @@ def main() -> int:
     ap.add_argument("--only", nargs="*", help="target ids")
     ap.add_argument("--workers", type=int, default=4, help="parallel targets per tool")
     ap.add_argument("--timeout", type=float, default=10.0)
+    ap.add_argument("--target", action="append", default=[],
+                    help="name=host:port:tls|ssh - a server without ground truth (unscored)")
     args = ap.parse_args()
 
-    targets = lc.load_targets(args.ground_truth, args.only)
+    targets = lc.adhoc_targets(args.target) if args.target else \
+        lc.load_targets(args.ground_truth, args.only)
     ctx = ad.Ctx(cafile=args.cafile, openssl=args.openssl, timeout=args.timeout)
     chosen = [ad.BY_NAME[n] for n in args.tools] if args.tools else ad.ALL
     report = {"timestamp_utc": lc.timestamp(), "versions": lc.lab_versions(), "tools": {}}
@@ -143,10 +176,23 @@ def main() -> int:
         s = summarise(rows)
         report["tools"][tool.name] = {"available": True, "version": ver, "homepage": tool.homepage,
                                       "summary": s, "results": rows}
+        if args.target:
+            for r in rows:
+                if r.get("applicable"):
+                    print(f"       {r['id']}: {lc.derive(r.get('observed') or {})}"
+                          + (f"  error: {r['error']}" if r.get("error") else ""))
+            continue
         acc = f"{s['accuracy']:.0%}" if s["accuracy"] is not None else "-"
         print(f"       accuracy {acc}  wrong {s['wrong']}  not reported {s['not_reported']}")
 
     stamp = report["timestamp_utc"]
+    if args.target:
+        name = "custom-" + "-".join(t["id"] for t in targets) + f"-{stamp}"
+        jp = lc.write_json(args.out_dir, f"{name}.json", report)
+        mp = jp.with_suffix(".md")
+        mp.write_text(markdown_unscored(report, targets))
+        print(f"\nReport: {mp}")
+        return 0
     jp = lc.write_json(args.out_dir, f"tools-{stamp}.json", report)
     out = Path(args.out_dir)
     with open(out / f"tools-{stamp}.csv", "w", newline="") as fh:

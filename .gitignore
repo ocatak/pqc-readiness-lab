@@ -1,6 +1,9 @@
 # Generated lab PKI (private keys stay local)
 ca/out/
 
+# Generated test cases from scripts/test_config.py (may reflect your own configs)
+custom/
+
 # Checker output
 results/*.json
 

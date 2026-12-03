@@ -30,18 +30,22 @@ PY = ("import ssl,sys,urllib.request;"
 
 
 def clients(url: str, ca: str, ssh_target: str):
-    host_port = url.split("//", 1)[1].rstrip("/")
+    host_port = url.split("//", 1)[1].split("/", 1)[0]
+    if ":" not in host_port:  # s_client defaults to port 4433, not 443
+        host_port += ":443"
     ssh_host, _, ssh_port = ssh_target.partition(":")
     return [
         {"name": "openssl s_client", "library": "OpenSSL (system)",
-         "cmd": ["sh", "-c", f"printf 'GET / HTTP/1.0\\r\\nHost: x\\r\\n\\r\\n' | openssl s_client "
-                             f"-connect {host_port} -servername {host_port.split(':')[0]} "
-                             f"-CAfile {ca} -quiet 2>/dev/null"],
+         # group read from the handshake itself (-brief), not from the HTTP reply
+         "cmd": ["openssl", "s_client", "-connect", host_port, "-servername", host_port.split(":")[0],
+                 "-CAfile", ca, "-brief"],
          "version": ["openssl", "version"]},
         {"name": "curl", "library": "libcurl + OpenSSL (system)",
          "cmd": ["curl", "-sS", "--cacert", ca, url], "version": ["curl", "--version"]},
         {"name": "wget", "library": "GnuTLS or OpenSSL (as packaged)",
-         "cmd": ["wget", "-qO-", f"--ca-certificate={ca}", url], "version": ["wget", "--version"]},
+         "cmd": ["wget", "-qO-", f"--ca-certificate={ca}", url],
+         # first lines include the TLS backend, e.g. "+ssl/gnutls"
+         "version": ["sh", "-c", "wget --version | head -n 4 | tr '\\n' ' '"]},
         {"name": "python3 urllib", "library": "Python ssl module",
          "cmd": ["python3", "-c", PY, url, ca],
          "version": ["python3", "-c", "import ssl,sys; print(sys.version.split()[0], ssl.OPENSSL_VERSION)"]},
@@ -64,7 +68,7 @@ def first_line(text: str) -> str:
     for line in text.splitlines():
         line = line.strip()
         if line and not line.startswith(("Picked up", "NOTE:")):
-            return line[:100]
+            return line[:240]
     return ""
 
 
@@ -92,7 +96,9 @@ def main() -> int:
             group = lc.find(r"kex: algorithm: (\S+)", out)
             pq = bool(group and (group.startswith("mlkem") or group.startswith("sntrup")))
         else:
-            group = lc.group_name(lc.find(r"group=(\S+)", out))
+            raw = (lc.find(r"group=(\S+)", out) or lc.find(r"Negotiated TLS1\.3 group: (\S+)", out)
+                   or lc.find(r"Temp Key: (?:ECDH, )?([^,\s]+)", out))
+            group = lc.group_name(raw)
             pq = group in lc.PQ_GROUPS
         status = "ok" if group else f"failed (rc={rc})"
         rows.append({"client": c["name"], "library": c["library"], "version": ver,

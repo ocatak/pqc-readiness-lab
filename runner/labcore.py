@@ -44,6 +44,19 @@ def load_targets(path: str, only: list[str] | None = None) -> list[dict]:
     return [t for t in gt["targets"] if not only or t["id"] in only]
 
 
+def adhoc_targets(specs: list[str]) -> list[dict]:
+    """--target name=host:port:proto (proto tls|ssh) -> target dicts without ground truth."""
+    out = []
+    for spec in specs:
+        name, _, rest = spec.partition("=")
+        host, port, proto = (rest or name).rsplit(":", 2)
+        if proto not in ("tls", "ssh"):
+            raise SystemExit(f"--target {spec}: protocol must be tls or ssh")
+        out.append({"id": name if rest else host, "host": host, "port": int(port),
+                    "protocol": proto, "expect": {}})
+    return out
+
+
 def find(pattern: str, text: str, group: int = 1):
     m = re.search(pattern, text)
     return m.group(group) if m else None
@@ -126,7 +139,7 @@ def s_client(openssl: str, host: str, port: int, cafile: str, extra: list[str],
     ok = rc == 0 and cipher is not None and "(NONE)" not in cipher
     group = find(r"Negotiated TLS1\.3 group: (\S+)", out)
     if group in (None, "<NULL>"):
-        group = find(r"(?:Peer|Server) Temp Key: ([^,\s]+)", out)
+        group = find(r"(?:Peer|Server) Temp Key: (?:ECDH, )?([^,\s]+)", out)
     return {
         "ok": ok,
         "protocol": find(r"Protocol\s*: (\S+)", out) if ok else None,

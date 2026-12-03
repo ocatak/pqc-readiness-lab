@@ -22,7 +22,10 @@ x-nginx: &nginx
 
 x-sshd: &sshd
   <<: *lab
-  command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e"]
+  # PerSourcePenalties (OpenSSH >= 9.8) and MaxStartups (10:30:100) would make sshd refuse the
+  # tools container ("Not allowed at this time") after many unauthenticated scanner
+  # connections. Neither setting affects the key-exchange offer.
+  command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e -o PerSourcePenalties=no -o MaxStartups=1000 -o LoginGraceTime=15"]
 
 x-client: &client
   networks: [labnet]
@@ -164,4 +167,5 @@ services:
 
 networks:
   labnet:
+    name: pqclab-labnet   # fixed name, used by scripts/test_config.py
     internal: true
