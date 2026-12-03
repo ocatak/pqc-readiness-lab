@@ -1,0 +1,829 @@
+tool,version,case,field,status,expected,observed
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,hybrid_mlkem,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,pq_groups,correct,[],[]
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,pq_any,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-classical,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,tls13,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,hybrid_mlkem,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,pq_groups,correct,[],[]
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,pq_any,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,hrr_to_hybrid,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,tls12,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,hrr_to_hybrid,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,classical_client_ok,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,tls12,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,cert_sig,correct,mldsa,mldsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,hybrid_mlkem,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,pq_groups,correct,['SecP256r1MLKEM768'],['SecP256r1MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,cert_sig,correct,rsa,rsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,tls12,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,hybrid_mlkem,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,pq_groups,correct,['SecP384r1MLKEM1024'],['SecP384r1MLKEM1024']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,hybrid_mlkem,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,pq_groups,correct,"['MLKEM1024', 'MLKEM768']","['MLKEM1024', 'MLKEM768']"
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,hrr_to_hybrid,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,hrr_to_hybrid,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),tls-default,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,tls13,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,tls12,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,hybrid_mlkem,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,pq_any,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,hrr_to_hybrid,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,classical_client_ok,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,cert_sig,correct,ecdsa,ecdsa
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-mlkem,mlkem_kex,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-mlkem,sntrup_kex,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-mlkem,pq_kex,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-sntrup,mlkem_kex,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-sntrup,sntrup_kex,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-sntrup,pq_kex,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-classical,mlkem_kex,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-classical,sntrup_kex,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-classical,pq_kex,correct,False,False
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-default,mlkem_kex,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-default,sntrup_kex,correct,True,True
+baseline-openssl,OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026),ssh-default,pq_kex,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,hybrid_mlkem,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,pq_groups,correct,[],[]
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,pq_any,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-classical,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,tls13,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,hybrid_mlkem,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,pq_groups,correct,[],[]
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,pq_any,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,hrr_to_hybrid,not_reported,True,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,tls12,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,hrr_to_hybrid,not_reported,True,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,classical_client_ok,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-hybrid-only,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),cdn-edge,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,tls12,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-mldsa,cert_sig,correct,mldsa,mldsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,hybrid_mlkem,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,pq_groups,correct,['SecP256r1MLKEM768'],['SecP256r1MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-nist-hybrid,cert_sig,correct,rsa,rsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,tls12,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,hybrid_mlkem,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,pq_groups,correct,['SecP384r1MLKEM1024'],['SecP384r1MLKEM1024']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-cnsa,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,hybrid_mlkem,correct,False,False
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,pq_groups,correct,"['MLKEM1024', 'MLKEM768']","['MLKEM1024', 'MLKEM768']"
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,hrr_to_hybrid,not_reported,False,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,hrr_to_hybrid,not_reported,True,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),tls-default,cert_sig,correct,ecdsa,ecdsa
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,tls13,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,tls12,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,hybrid_mlkem,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,pq_any,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,hrr_to_hybrid,not_reported,True,
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,classical_client_ok,correct,True,True
+testssl.sh,3.3dev @3c188937 (openssl: OpenSSL 3.5.9 29 Sep 2026),mqtt-broker,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-hybrid,tls13,correct,True,True
+sslyze,7.0.0,tls-hybrid,tls12,correct,True,True
+sslyze,7.0.0,tls-hybrid,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,tls-hybrid,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,tls-hybrid,pq_any,correct,True,True
+sslyze,7.0.0,tls-hybrid,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-hybrid,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-classical,tls13,correct,True,True
+sslyze,7.0.0,tls-classical,tls12,correct,True,True
+sslyze,7.0.0,tls-classical,hybrid_mlkem,correct,False,False
+sslyze,7.0.0,tls-classical,pq_groups,correct,[],[]
+sslyze,7.0.0,tls-classical,pq_any,correct,False,False
+sslyze,7.0.0,tls-classical,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-classical,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-classical,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-legacy12,tls13,correct,False,False
+sslyze,7.0.0,tls-legacy12,tls12,correct,True,True
+sslyze,7.0.0,tls-legacy12,hybrid_mlkem,correct,False,False
+sslyze,7.0.0,tls-legacy12,pq_groups,correct,[],[]
+sslyze,7.0.0,tls-legacy12,pq_any,correct,False,False
+sslyze,7.0.0,tls-legacy12,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-legacy12,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-hybrid-hrr,tls13,correct,True,True
+sslyze,7.0.0,tls-hybrid-hrr,tls12,correct,True,True
+sslyze,7.0.0,tls-hybrid-hrr,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,tls-hybrid-hrr,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,tls-hybrid-hrr,pq_any,correct,True,True
+sslyze,7.0.0,tls-hybrid-hrr,hrr_to_hybrid,not_reported,True,
+sslyze,7.0.0,tls-hybrid-hrr,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-hybrid-only,tls13,correct,True,True
+sslyze,7.0.0,tls-hybrid-only,tls12,correct,False,False
+sslyze,7.0.0,tls-hybrid-only,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,tls-hybrid-only,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,tls-hybrid-only,pq_any,correct,True,True
+sslyze,7.0.0,tls-hybrid-only,hrr_to_hybrid,not_reported,True,
+sslyze,7.0.0,tls-hybrid-only,classical_client_ok,not_reported,False,
+sslyze,7.0.0,tls-hybrid-only,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,cdn-edge,tls13,correct,True,True
+sslyze,7.0.0,cdn-edge,tls12,correct,True,True
+sslyze,7.0.0,cdn-edge,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,cdn-edge,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,cdn-edge,pq_any,correct,True,True
+sslyze,7.0.0,cdn-edge,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,cdn-edge,classical_client_ok,correct,True,True
+sslyze,7.0.0,cdn-edge,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-mldsa,tls13,correct,True,True
+sslyze,7.0.0,tls-mldsa,tls12,correct,False,False
+sslyze,7.0.0,tls-mldsa,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,tls-mldsa,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,tls-mldsa,pq_any,correct,True,True
+sslyze,7.0.0,tls-mldsa,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-mldsa,classical_client_ok,not_reported,True,
+sslyze,7.0.0,tls-mldsa,cert_sig,correct,mldsa,mldsa
+sslyze,7.0.0,tls-nist-hybrid,tls13,correct,True,True
+sslyze,7.0.0,tls-nist-hybrid,tls12,correct,True,True
+sslyze,7.0.0,tls-nist-hybrid,hybrid_mlkem,correct,False,False
+sslyze,7.0.0,tls-nist-hybrid,pq_groups,correct,['SecP256r1MLKEM768'],['SecP256r1MLKEM768']
+sslyze,7.0.0,tls-nist-hybrid,pq_any,correct,True,True
+sslyze,7.0.0,tls-nist-hybrid,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-nist-hybrid,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-nist-hybrid,cert_sig,correct,rsa,rsa
+sslyze,7.0.0,tls-cnsa,tls13,correct,True,True
+sslyze,7.0.0,tls-cnsa,tls12,correct,False,False
+sslyze,7.0.0,tls-cnsa,hybrid_mlkem,correct,False,False
+sslyze,7.0.0,tls-cnsa,pq_groups,correct,['SecP384r1MLKEM1024'],['SecP384r1MLKEM1024']
+sslyze,7.0.0,tls-cnsa,pq_any,correct,True,True
+sslyze,7.0.0,tls-cnsa,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-cnsa,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-cnsa,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-pure-mlkem,tls13,correct,True,True
+sslyze,7.0.0,tls-pure-mlkem,tls12,correct,True,True
+sslyze,7.0.0,tls-pure-mlkem,hybrid_mlkem,correct,False,False
+sslyze,7.0.0,tls-pure-mlkem,pq_groups,correct,"['MLKEM1024', 'MLKEM768']","['MLKEM1024', 'MLKEM768']"
+sslyze,7.0.0,tls-pure-mlkem,pq_any,correct,True,True
+sslyze,7.0.0,tls-pure-mlkem,hrr_to_hybrid,not_reported,False,
+sslyze,7.0.0,tls-pure-mlkem,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,tls-default,tls13,correct,True,True
+sslyze,7.0.0,tls-default,tls12,correct,True,True
+sslyze,7.0.0,tls-default,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,tls-default,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,tls-default,pq_any,correct,True,True
+sslyze,7.0.0,tls-default,hrr_to_hybrid,not_reported,True,
+sslyze,7.0.0,tls-default,classical_client_ok,correct,True,True
+sslyze,7.0.0,tls-default,cert_sig,correct,ecdsa,ecdsa
+sslyze,7.0.0,mqtt-broker,tls13,correct,True,True
+sslyze,7.0.0,mqtt-broker,tls12,correct,True,True
+sslyze,7.0.0,mqtt-broker,hybrid_mlkem,correct,True,True
+sslyze,7.0.0,mqtt-broker,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+sslyze,7.0.0,mqtt-broker,pq_any,correct,True,True
+sslyze,7.0.0,mqtt-broker,hrr_to_hybrid,not_reported,True,
+sslyze,7.0.0,mqtt-broker,classical_client_ok,correct,True,True
+sslyze,7.0.0,mqtt-broker,cert_sig,correct,ecdsa,ecdsa
+pqcscan,0.8.0,tls-hybrid,tls13,not_reported,True,
+pqcscan,0.8.0,tls-hybrid,tls12,not_reported,True,
+pqcscan,0.8.0,tls-hybrid,hybrid_mlkem,correct,True,True
+pqcscan,0.8.0,tls-hybrid,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+pqcscan,0.8.0,tls-hybrid,pq_any,correct,True,True
+pqcscan,0.8.0,tls-hybrid,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-hybrid,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-hybrid,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-classical,tls13,not_reported,True,
+pqcscan,0.8.0,tls-classical,tls12,not_reported,True,
+pqcscan,0.8.0,tls-classical,hybrid_mlkem,correct,False,False
+pqcscan,0.8.0,tls-classical,pq_groups,correct,[],[]
+pqcscan,0.8.0,tls-classical,pq_any,correct,False,False
+pqcscan,0.8.0,tls-classical,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-classical,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-classical,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-legacy12,tls13,not_reported,False,
+pqcscan,0.8.0,tls-legacy12,tls12,not_reported,True,
+pqcscan,0.8.0,tls-legacy12,hybrid_mlkem,correct,False,False
+pqcscan,0.8.0,tls-legacy12,pq_groups,correct,[],[]
+pqcscan,0.8.0,tls-legacy12,pq_any,correct,False,False
+pqcscan,0.8.0,tls-legacy12,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-legacy12,classical_client_ok,not_reported,True,
+pqcscan,0.8.0,tls-legacy12,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-hybrid-hrr,tls13,not_reported,True,
+pqcscan,0.8.0,tls-hybrid-hrr,tls12,not_reported,True,
+pqcscan,0.8.0,tls-hybrid-hrr,hybrid_mlkem,correct,True,True
+pqcscan,0.8.0,tls-hybrid-hrr,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+pqcscan,0.8.0,tls-hybrid-hrr,pq_any,correct,True,True
+pqcscan,0.8.0,tls-hybrid-hrr,hrr_to_hybrid,not_reported,True,
+pqcscan,0.8.0,tls-hybrid-hrr,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-hybrid-hrr,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-hybrid-only,tls13,not_reported,True,
+pqcscan,0.8.0,tls-hybrid-only,tls12,not_reported,False,
+pqcscan,0.8.0,tls-hybrid-only,hybrid_mlkem,correct,True,True
+pqcscan,0.8.0,tls-hybrid-only,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+pqcscan,0.8.0,tls-hybrid-only,pq_any,correct,True,True
+pqcscan,0.8.0,tls-hybrid-only,hrr_to_hybrid,not_reported,True,
+pqcscan,0.8.0,tls-hybrid-only,classical_client_ok,not_reported,False,
+pqcscan,0.8.0,tls-hybrid-only,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,cdn-edge,tls13,not_reported,True,
+pqcscan,0.8.0,cdn-edge,tls12,not_reported,True,
+pqcscan,0.8.0,cdn-edge,hybrid_mlkem,correct,True,True
+pqcscan,0.8.0,cdn-edge,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+pqcscan,0.8.0,cdn-edge,pq_any,correct,True,True
+pqcscan,0.8.0,cdn-edge,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,cdn-edge,classical_client_ok,correct,True,True
+pqcscan,0.8.0,cdn-edge,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-mldsa,tls13,not_reported,True,
+pqcscan,0.8.0,tls-mldsa,tls12,not_reported,False,
+pqcscan,0.8.0,tls-mldsa,hybrid_mlkem,wrong,True,False
+pqcscan,0.8.0,tls-mldsa,pq_groups,wrong,['X25519MLKEM768'],[]
+pqcscan,0.8.0,tls-mldsa,pq_any,wrong,True,False
+pqcscan,0.8.0,tls-mldsa,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-mldsa,classical_client_ok,not_reported,True,
+pqcscan,0.8.0,tls-mldsa,cert_sig,not_reported,mldsa,
+pqcscan,0.8.0,tls-nist-hybrid,tls13,not_reported,True,
+pqcscan,0.8.0,tls-nist-hybrid,tls12,not_reported,True,
+pqcscan,0.8.0,tls-nist-hybrid,hybrid_mlkem,correct,False,False
+pqcscan,0.8.0,tls-nist-hybrid,pq_groups,correct,['SecP256r1MLKEM768'],['SecP256r1MLKEM768']
+pqcscan,0.8.0,tls-nist-hybrid,pq_any,correct,True,True
+pqcscan,0.8.0,tls-nist-hybrid,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-nist-hybrid,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-nist-hybrid,cert_sig,not_reported,rsa,
+pqcscan,0.8.0,tls-cnsa,tls13,not_reported,True,
+pqcscan,0.8.0,tls-cnsa,tls12,not_reported,False,
+pqcscan,0.8.0,tls-cnsa,hybrid_mlkem,correct,False,False
+pqcscan,0.8.0,tls-cnsa,pq_groups,correct,['SecP384r1MLKEM1024'],['SecP384r1MLKEM1024']
+pqcscan,0.8.0,tls-cnsa,pq_any,correct,True,True
+pqcscan,0.8.0,tls-cnsa,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-cnsa,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-cnsa,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-pure-mlkem,tls13,not_reported,True,
+pqcscan,0.8.0,tls-pure-mlkem,tls12,not_reported,True,
+pqcscan,0.8.0,tls-pure-mlkem,hybrid_mlkem,correct,False,False
+pqcscan,0.8.0,tls-pure-mlkem,pq_groups,correct,"['MLKEM1024', 'MLKEM768']","['MLKEM1024', 'MLKEM768']"
+pqcscan,0.8.0,tls-pure-mlkem,pq_any,correct,True,True
+pqcscan,0.8.0,tls-pure-mlkem,hrr_to_hybrid,not_reported,False,
+pqcscan,0.8.0,tls-pure-mlkem,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-pure-mlkem,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,tls-default,tls13,not_reported,True,
+pqcscan,0.8.0,tls-default,tls12,not_reported,True,
+pqcscan,0.8.0,tls-default,hybrid_mlkem,correct,True,True
+pqcscan,0.8.0,tls-default,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+pqcscan,0.8.0,tls-default,pq_any,correct,True,True
+pqcscan,0.8.0,tls-default,hrr_to_hybrid,not_reported,True,
+pqcscan,0.8.0,tls-default,classical_client_ok,correct,True,True
+pqcscan,0.8.0,tls-default,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,mqtt-broker,tls13,not_reported,True,
+pqcscan,0.8.0,mqtt-broker,tls12,not_reported,True,
+pqcscan,0.8.0,mqtt-broker,hybrid_mlkem,correct,True,True
+pqcscan,0.8.0,mqtt-broker,pq_groups,correct,['X25519MLKEM768'],['X25519MLKEM768']
+pqcscan,0.8.0,mqtt-broker,pq_any,correct,True,True
+pqcscan,0.8.0,mqtt-broker,hrr_to_hybrid,not_reported,True,
+pqcscan,0.8.0,mqtt-broker,classical_client_ok,correct,True,True
+pqcscan,0.8.0,mqtt-broker,cert_sig,not_reported,ecdsa,
+pqcscan,0.8.0,ssh-mlkem,mlkem_kex,correct,True,True
+pqcscan,0.8.0,ssh-mlkem,sntrup_kex,correct,False,False
+pqcscan,0.8.0,ssh-mlkem,pq_kex,correct,True,True
+pqcscan,0.8.0,ssh-sntrup,mlkem_kex,correct,False,False
+pqcscan,0.8.0,ssh-sntrup,sntrup_kex,correct,True,True
+pqcscan,0.8.0,ssh-sntrup,pq_kex,correct,True,True
+pqcscan,0.8.0,ssh-classical,mlkem_kex,correct,False,False
+pqcscan,0.8.0,ssh-classical,sntrup_kex,correct,False,False
+pqcscan,0.8.0,ssh-classical,pq_kex,correct,False,False
+pqcscan,0.8.0,ssh-default,mlkem_kex,correct,True,True
+pqcscan,0.8.0,ssh-default,sntrup_kex,correct,True,True
+pqcscan,0.8.0,ssh-default,pq_kex,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,tls-hybrid,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-hybrid,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-classical,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-classical,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-classical,hybrid_mlkem,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-classical,pq_groups,not_reported,[],
+pqaudit,pqaudit 0.4.0,tls-classical,pq_any,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-classical,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-classical,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-classical,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-legacy12,tls13,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-legacy12,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-legacy12,hybrid_mlkem,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-legacy12,pq_groups,not_reported,[],
+pqaudit,pqaudit 0.4.0,tls-legacy12,pq_any,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-legacy12,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-legacy12,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,hrr_to_hybrid,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,tls12,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,hrr_to_hybrid,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,classical_client_ok,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-hybrid-only,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,cdn-edge,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,cdn-edge,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,cdn-edge,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,cdn-edge,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,cdn-edge,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,cdn-edge,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,cdn-edge,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,cdn-edge,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-mldsa,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-mldsa,tls12,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-mldsa,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-mldsa,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,tls-mldsa,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-mldsa,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-mldsa,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-mldsa,cert_sig,correct,mldsa,mldsa
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,hybrid_mlkem,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,pq_groups,not_reported,['SecP256r1MLKEM768'],
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-nist-hybrid,cert_sig,correct,rsa,rsa
+pqaudit,pqaudit 0.4.0,tls-cnsa,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-cnsa,tls12,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-cnsa,hybrid_mlkem,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-cnsa,pq_groups,not_reported,['SecP384r1MLKEM1024'],
+pqaudit,pqaudit 0.4.0,tls-cnsa,pq_any,wrong,True,False
+pqaudit,pqaudit 0.4.0,tls-cnsa,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-cnsa,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-cnsa,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,hybrid_mlkem,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,pq_groups,not_reported,"['MLKEM1024', 'MLKEM768']",
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,pq_any,wrong,True,False
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,hrr_to_hybrid,correct,False,False
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,tls-default,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-default,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-default,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-default,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,tls-default,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-default,hrr_to_hybrid,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-default,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,tls-default,cert_sig,correct,ecdsa,ecdsa
+pqaudit,pqaudit 0.4.0,mqtt-broker,tls13,correct,True,True
+pqaudit,pqaudit 0.4.0,mqtt-broker,tls12,correct,True,True
+pqaudit,pqaudit 0.4.0,mqtt-broker,hybrid_mlkem,correct,True,True
+pqaudit,pqaudit 0.4.0,mqtt-broker,pq_groups,not_reported,['X25519MLKEM768'],
+pqaudit,pqaudit 0.4.0,mqtt-broker,pq_any,correct,True,True
+pqaudit,pqaudit 0.4.0,mqtt-broker,hrr_to_hybrid,correct,True,True
+pqaudit,pqaudit 0.4.0,mqtt-broker,classical_client_ok,correct,True,True
+pqaudit,pqaudit 0.4.0,mqtt-broker,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-hybrid,tls13,correct,True,True
+qprobe,0.12.0,tls-hybrid,tls12,not_reported,True,
+qprobe,0.12.0,tls-hybrid,hybrid_mlkem,correct,True,True
+qprobe,0.12.0,tls-hybrid,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,tls-hybrid,pq_any,correct,True,True
+qprobe,0.12.0,tls-hybrid,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-hybrid,classical_client_ok,not_reported,True,
+qprobe,0.12.0,tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-classical,tls13,correct,True,True
+qprobe,0.12.0,tls-classical,tls12,not_reported,True,
+qprobe,0.12.0,tls-classical,hybrid_mlkem,correct,False,False
+qprobe,0.12.0,tls-classical,pq_groups,not_reported,[],
+qprobe,0.12.0,tls-classical,pq_any,correct,False,False
+qprobe,0.12.0,tls-classical,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-classical,classical_client_ok,correct,True,True
+qprobe,0.12.0,tls-classical,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-legacy12,tls13,correct,False,False
+qprobe,0.12.0,tls-legacy12,tls12,correct,True,True
+qprobe,0.12.0,tls-legacy12,hybrid_mlkem,not_reported,False,
+qprobe,0.12.0,tls-legacy12,pq_groups,not_reported,[],
+qprobe,0.12.0,tls-legacy12,pq_any,not_reported,False,
+qprobe,0.12.0,tls-legacy12,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-legacy12,classical_client_ok,correct,True,True
+qprobe,0.12.0,tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-hybrid-hrr,tls13,correct,True,True
+qprobe,0.12.0,tls-hybrid-hrr,tls12,not_reported,True,
+qprobe,0.12.0,tls-hybrid-hrr,hybrid_mlkem,correct,True,True
+qprobe,0.12.0,tls-hybrid-hrr,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,tls-hybrid-hrr,pq_any,correct,True,True
+qprobe,0.12.0,tls-hybrid-hrr,hrr_to_hybrid,not_reported,True,
+qprobe,0.12.0,tls-hybrid-hrr,classical_client_ok,not_reported,True,
+qprobe,0.12.0,tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-hybrid-only,tls13,correct,True,True
+qprobe,0.12.0,tls-hybrid-only,tls12,not_reported,False,
+qprobe,0.12.0,tls-hybrid-only,hybrid_mlkem,correct,True,True
+qprobe,0.12.0,tls-hybrid-only,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,tls-hybrid-only,pq_any,correct,True,True
+qprobe,0.12.0,tls-hybrid-only,hrr_to_hybrid,not_reported,True,
+qprobe,0.12.0,tls-hybrid-only,classical_client_ok,not_reported,False,
+qprobe,0.12.0,tls-hybrid-only,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,cdn-edge,tls13,correct,True,True
+qprobe,0.12.0,cdn-edge,tls12,not_reported,True,
+qprobe,0.12.0,cdn-edge,hybrid_mlkem,correct,True,True
+qprobe,0.12.0,cdn-edge,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,cdn-edge,pq_any,correct,True,True
+qprobe,0.12.0,cdn-edge,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,cdn-edge,classical_client_ok,not_reported,True,
+qprobe,0.12.0,cdn-edge,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-mldsa,tls13,correct,True,True
+qprobe,0.12.0,tls-mldsa,tls12,not_reported,False,
+qprobe,0.12.0,tls-mldsa,hybrid_mlkem,not_reported,True,
+qprobe,0.12.0,tls-mldsa,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,tls-mldsa,pq_any,not_reported,True,
+qprobe,0.12.0,tls-mldsa,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-mldsa,classical_client_ok,not_reported,True,
+qprobe,0.12.0,tls-mldsa,cert_sig,correct,mldsa,mldsa
+qprobe,0.12.0,tls-nist-hybrid,tls13,correct,True,True
+qprobe,0.12.0,tls-nist-hybrid,tls12,not_reported,True,
+qprobe,0.12.0,tls-nist-hybrid,hybrid_mlkem,correct,False,False
+qprobe,0.12.0,tls-nist-hybrid,pq_groups,not_reported,['SecP256r1MLKEM768'],
+qprobe,0.12.0,tls-nist-hybrid,pq_any,wrong,True,False
+qprobe,0.12.0,tls-nist-hybrid,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-nist-hybrid,classical_client_ok,correct,True,True
+qprobe,0.12.0,tls-nist-hybrid,cert_sig,correct,rsa,rsa
+qprobe,0.12.0,tls-cnsa,tls13,correct,True,True
+qprobe,0.12.0,tls-cnsa,tls12,not_reported,False,
+qprobe,0.12.0,tls-cnsa,hybrid_mlkem,not_reported,False,
+qprobe,0.12.0,tls-cnsa,pq_groups,not_reported,['SecP384r1MLKEM1024'],
+qprobe,0.12.0,tls-cnsa,pq_any,not_reported,True,
+qprobe,0.12.0,tls-cnsa,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-cnsa,classical_client_ok,correct,True,True
+qprobe,0.12.0,tls-cnsa,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-pure-mlkem,tls13,correct,True,True
+qprobe,0.12.0,tls-pure-mlkem,tls12,not_reported,True,
+qprobe,0.12.0,tls-pure-mlkem,hybrid_mlkem,correct,False,False
+qprobe,0.12.0,tls-pure-mlkem,pq_groups,not_reported,"['MLKEM1024', 'MLKEM768']",
+qprobe,0.12.0,tls-pure-mlkem,pq_any,wrong,True,False
+qprobe,0.12.0,tls-pure-mlkem,hrr_to_hybrid,not_reported,False,
+qprobe,0.12.0,tls-pure-mlkem,classical_client_ok,correct,True,True
+qprobe,0.12.0,tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,tls-default,tls13,correct,True,True
+qprobe,0.12.0,tls-default,tls12,not_reported,True,
+qprobe,0.12.0,tls-default,hybrid_mlkem,correct,True,True
+qprobe,0.12.0,tls-default,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,tls-default,pq_any,correct,True,True
+qprobe,0.12.0,tls-default,hrr_to_hybrid,not_reported,True,
+qprobe,0.12.0,tls-default,classical_client_ok,not_reported,True,
+qprobe,0.12.0,tls-default,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,mqtt-broker,tls13,correct,True,True
+qprobe,0.12.0,mqtt-broker,tls12,not_reported,True,
+qprobe,0.12.0,mqtt-broker,hybrid_mlkem,correct,True,True
+qprobe,0.12.0,mqtt-broker,pq_groups,not_reported,['X25519MLKEM768'],
+qprobe,0.12.0,mqtt-broker,pq_any,correct,True,True
+qprobe,0.12.0,mqtt-broker,hrr_to_hybrid,not_reported,True,
+qprobe,0.12.0,mqtt-broker,classical_client_ok,not_reported,True,
+qprobe,0.12.0,mqtt-broker,cert_sig,correct,ecdsa,ecdsa
+qprobe,0.12.0,ssh-mlkem,mlkem_kex,not_reported,True,
+qprobe,0.12.0,ssh-mlkem,sntrup_kex,not_reported,False,
+qprobe,0.12.0,ssh-mlkem,pq_kex,correct,True,True
+qprobe,0.12.0,ssh-sntrup,mlkem_kex,not_reported,False,
+qprobe,0.12.0,ssh-sntrup,sntrup_kex,not_reported,True,
+qprobe,0.12.0,ssh-sntrup,pq_kex,correct,True,True
+qprobe,0.12.0,ssh-classical,mlkem_kex,not_reported,False,
+qprobe,0.12.0,ssh-classical,sntrup_kex,not_reported,False,
+qprobe,0.12.0,ssh-classical,pq_kex,correct,False,False
+qprobe,0.12.0,ssh-default,mlkem_kex,not_reported,True,
+qprobe,0.12.0,ssh-default,sntrup_kex,not_reported,True,
+qprobe,0.12.0,ssh-default,pq_kex,correct,True,True
+ssh-audit,3.9.0,ssh-mlkem,mlkem_kex,correct,True,True
+ssh-audit,3.9.0,ssh-mlkem,sntrup_kex,correct,False,False
+ssh-audit,3.9.0,ssh-mlkem,pq_kex,correct,True,True
+ssh-audit,3.9.0,ssh-sntrup,mlkem_kex,correct,False,False
+ssh-audit,3.9.0,ssh-sntrup,sntrup_kex,correct,True,True
+ssh-audit,3.9.0,ssh-sntrup,pq_kex,correct,True,True
+ssh-audit,3.9.0,ssh-classical,mlkem_kex,correct,False,False
+ssh-audit,3.9.0,ssh-classical,sntrup_kex,correct,False,False
+ssh-audit,3.9.0,ssh-classical,pq_kex,correct,False,False
+ssh-audit,3.9.0,ssh-default,mlkem_kex,correct,True,True
+ssh-audit,3.9.0,ssh-default,sntrup_kex,correct,True,True
+ssh-audit,3.9.0,ssh-default,pq_kex,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,hybrid_mlkem,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,pq_groups,wrong,['X25519MLKEM768'],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,hybrid_mlkem,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,pq_groups,correct,[],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,pq_any,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-classical,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,tls13,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,hybrid_mlkem,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,pq_groups,correct,[],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,pq_any,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,hybrid_mlkem,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,pq_groups,wrong,['X25519MLKEM768'],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,hrr_to_hybrid,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,tls13,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,tls12,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,hybrid_mlkem,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,pq_groups,not_reported,['X25519MLKEM768'],
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,pq_any,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,hrr_to_hybrid,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,classical_client_ok,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-hybrid-only,cert_sig,not_reported,ecdsa,
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,hybrid_mlkem,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,pq_groups,wrong,['X25519MLKEM768'],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),cdn-edge,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,tls13,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,tls12,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,hybrid_mlkem,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,pq_groups,not_reported,['X25519MLKEM768'],
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,pq_any,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,classical_client_ok,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-mldsa,cert_sig,not_reported,mldsa,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,hybrid_mlkem,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,pq_groups,wrong,['SecP256r1MLKEM768'],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-nist-hybrid,cert_sig,correct,rsa,rsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,tls13,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,tls12,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,hybrid_mlkem,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,pq_groups,not_reported,['SecP384r1MLKEM1024'],
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,pq_any,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,classical_client_ok,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-cnsa,cert_sig,not_reported,ecdsa,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,hybrid_mlkem,correct,False,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,pq_groups,wrong,"['MLKEM1024', 'MLKEM768']",[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,hrr_to_hybrid,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,hybrid_mlkem,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,pq_groups,wrong,['X25519MLKEM768'],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,hrr_to_hybrid,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),tls-default,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,tls13,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,tls12,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,hybrid_mlkem,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,pq_groups,wrong,['X25519MLKEM768'],[]
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,pq_any,wrong,True,False
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,hrr_to_hybrid,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,classical_client_ok,correct,True,True
+nmap,Nmap version 7.95 ( https://nmap.org ),mqtt-broker,cert_sig,correct,ecdsa,ecdsa
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-mlkem,mlkem_kex,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-mlkem,sntrup_kex,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-mlkem,pq_kex,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-sntrup,mlkem_kex,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-sntrup,sntrup_kex,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-sntrup,pq_kex,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-classical,mlkem_kex,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-classical,sntrup_kex,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-classical,pq_kex,not_reported,False,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-default,mlkem_kex,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-default,sntrup_kex,not_reported,True,
+nmap,Nmap version 7.95 ( https://nmap.org ),ssh-default,pq_kex,not_reported,True,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,hybrid_mlkem,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,pq_groups,correct,[],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,pq_any,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-classical,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,tls13,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,hybrid_mlkem,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,pq_groups,correct,[],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,pq_any,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-legacy12,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,hrr_to_hybrid,not_reported,True,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-hrr,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,tls13,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,tls12,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,hrr_to_hybrid,not_reported,True,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,classical_client_ok,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-hybrid-only,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,cdn-edge,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,tls13,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,tls12,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,classical_client_ok,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-mldsa,cert_sig,wrong,mldsa,unknown
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,hybrid_mlkem,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,pq_groups,wrong,['SecP256r1MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-nist-hybrid,cert_sig,correct,rsa,rsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,tls12,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,hybrid_mlkem,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,pq_groups,wrong,['SecP384r1MLKEM1024'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-cnsa,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,tls12,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,hybrid_mlkem,correct,False,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,pq_groups,wrong,"['MLKEM1024', 'MLKEM768']",[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,hrr_to_hybrid,not_reported,False,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,hrr_to_hybrid,not_reported,True,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,tls-default,cert_sig,correct,ecdsa,ecdsa
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,tls13,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,tls12,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,hybrid_mlkem,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,pq_groups,wrong,['X25519MLKEM768'],[]
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,pq_any,wrong,True,False
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,hrr_to_hybrid,not_reported,True,
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,classical_client_ok,correct,True,True
+sslscan,2.1.5 OpenSSL 3.5.9 29 Sep 2026,mqtt-broker,cert_sig,correct,ecdsa,ecdsa

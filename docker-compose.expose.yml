@@ -1,0 +1,34 @@
+# Expose mode: lets REAL clients (laptops, servers, IoT devices, CI jobs) connect to the
+# observers and records which key exchange each one negotiates. Used by `make expose`.
+#
+#   EXPOSE_BIND=127.0.0.1 (default) only this computer can connect
+#   EXPOSE_BIND=0.0.0.0             devices on your network can connect too
+#   OBSERVER_TLS_PORT (8443), OBSERVER_SSH_PORT (2222)
+#
+# The observers only echo handshake details; nothing else in the lab is reachable from
+# outside, because the other services stay on the internal network.
+
+services:
+  client-observer:
+    networks:
+      labnet: {}
+      edge: {}
+    ports:
+      - "${EXPOSE_BIND:-127.0.0.1}:${OBSERVER_TLS_PORT:-8443}:443"
+
+  # SSH observer: logs the key exchange every SSH client negotiates (OpenSSH 10 defaults).
+  # Login is impossible (no users with passwords or keys); the handshake is all we need.
+  ssh-observer:
+    image: pqc-readiness-lab:local
+    pull_policy: never
+    restart: unless-stopped
+    command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e -o LogLevel=DEBUG1"]
+    networks:
+      labnet: {}
+      edge: {}
+    ports:
+      - "${EXPOSE_BIND:-127.0.0.1}:${OBSERVER_SSH_PORT:-2222}:22"
+
+networks:
+  edge:
+    name: pqclab-edge

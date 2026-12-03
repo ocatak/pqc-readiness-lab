@@ -1,0 +1,199 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f04851e1-6b46-4a7f-8851-5221be75d860",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T11:53:22.887Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qProbe",
+          "version": "qprobe 0.12.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "root",
+      "name": "tls-hybrid:443, tls-classical:443, tls-legacy12:443, tls-hybrid-hrr:443, tls-hybrid-only:443, cdn-edge:443, tls-mldsa:443, tls-nist-hybrid:443, tls-cnsa:443, tls-pure-mlkem:443, tls-default:443, mqtt-broker:8883"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:2c7075c63fd2effd",
+      "name": "ECDH (key-agree)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "ECDH",
+          "executionEnvironment": "software-plain-ram",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "quantakrypto:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantakrypto:harvestNowDecryptLater",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tls-cnsa:443:1",
+            "additionalContext": "CWE-327"
+          },
+          {
+            "location": "tls-nist-hybrid:443:1",
+            "additionalContext": "CWE-327"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:18ab48fb0e8c4f4b",
+      "name": "X25519 (key-agree)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "X25519",
+          "executionEnvironment": "software-plain-ram",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "quantakrypto:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantakrypto:harvestNowDecryptLater",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tls-classical:443:1",
+            "additionalContext": "CWE-327"
+          },
+          {
+            "location": "tls-legacy12:443:1",
+            "additionalContext": "CWE-327"
+          },
+          {
+            "location": "tls-pure-mlkem:443:1",
+            "additionalContext": "CWE-327"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:732039cc21a6ba5c",
+      "name": "ECDSA (certificate)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {}
+      },
+      "properties": [
+        {
+          "name": "quantakrypto:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantakrypto:harvestNowDecryptLater",
+          "value": "false"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cdn-edge:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "mqtt-broker:8883:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-classical:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-cnsa:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-default:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-hybrid-hrr:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-hybrid-only:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-hybrid:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-legacy12:443:1",
+            "additionalContext": "CWE-326"
+          },
+          {
+            "location": "tls-pure-mlkem:443:1",
+            "additionalContext": "CWE-326"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:179f5880c5dacff2",
+      "name": "RSA (certificate)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {}
+      },
+      "properties": [
+        {
+          "name": "quantakrypto:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantakrypto:harvestNowDecryptLater",
+          "value": "false"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tls-nist-hybrid:443:1",
+            "additionalContext": "CWE-327"
+          }
+        ]
+      }
+    }
+  ]
+}
