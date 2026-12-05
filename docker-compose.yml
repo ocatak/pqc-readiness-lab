@@ -2,13 +2,19 @@
 # All containers sit on an internal network with no internet access; nothing is
 # published to the host.
 #   make up        servers (fast)            make check     baseline checker
-#   make tools     build the tools image     make all       every evaluation
+#   make tools     get the tools image       make all       every evaluation
+#
+# Images: prebuilt multi-arch images from GitHub Container Registry by default
+# (published by .github/workflows/images.yml). If they cannot be pulled, or with
+# BUILD=1 (make up BUILD=1, make tools BUILD=1), they are built from images/ instead.
+# LAB_IMAGE / TOOLS_IMAGE select other images, e.g. a release tag:
+#   LAB_IMAGE=ghcr.io/ocatak/pqc-readiness-lab:v1.0 make up
 
-# The server image is built exactly once (by certgen) and reused by every server.
+# The server image is pulled or built exactly once (by certgen) and reused by every server.
 # Giving every service its own build section makes BuildKit export the same tag
 # in parallel, which fails with 'image ... already exists'.
 x-lab: &lab
-  image: pqc-readiness-lab:local
+  image: ${LAB_IMAGE:-ghcr.io/ocatak/pqc-readiness-lab:latest}
   pull_policy: never
   networks: [labnet]
   restart: unless-stopped
@@ -47,7 +53,7 @@ services:
       context: ./images/lab
       args:
         DEBIAN_IMAGE: ${DEBIAN_IMAGE:-debian:trixie-slim}
-    pull_policy: build
+    pull_policy: missing   # pull once (make pull refreshes); falls back to building
     restart: "no"
     command: ["sh", "/lab/ca/gen-certs.sh", "/lab/ca/out"]
     volumes:
@@ -147,7 +153,7 @@ services:
   # Light toolbox (server image): baseline checker and the manual tutorial commands.
   toolbox:
     <<: *client
-    image: pqc-readiness-lab:local
+    image: ${LAB_IMAGE:-ghcr.io/ocatak/pqc-readiness-lab:latest}
     pull_policy: never
     profiles: ["tools"]
     command: ["bash"]
@@ -160,8 +166,8 @@ services:
       dockerfile: images/tools/Dockerfile
       args:
         DEBIAN_IMAGE: ${DEBIAN_IMAGE:-debian:trixie-slim}
-    image: pqc-readiness-lab-tools:local
-    pull_policy: build
+    image: ${TOOLS_IMAGE:-ghcr.io/ocatak/pqc-readiness-lab-tools:latest}
+    pull_policy: missing   # pull once (make pull refreshes); falls back to building
     profiles: ["tools"]
     command: ["bash"]
 
