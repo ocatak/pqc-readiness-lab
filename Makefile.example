@@ -5,12 +5,15 @@ EXPOSE      = docker compose -f docker-compose.yml -f docker-compose.expose.yml
 # Settings for expose mode (override on the command line, e.g. make expose EXPOSE_BIND=0.0.0.0)
 export EXPOSE_BIND OBSERVER_TLS_PORT OBSERVER_SSH_PORT
 
-.PHONY: up down check tools eval clients code cbom all shell tools-shell logs versions clean-certs \
+.PHONY: up down pull check tools eval clients code cbom all shell tools-shell logs versions clean-certs \
         expose unexpose observer-log observer-cert test-config
+
+# Images: prebuilt from ghcr.io by default; BUILD=1 builds them from images/ instead,
+# e.g. after changing a Dockerfile: make up BUILD=1, make tools BUILD=1
 
 # Servers (fast: one small image)
 up:
-	docker compose up -d --build
+	docker compose up -d $(if $(BUILD),--build)
 
 down:
 	docker compose down
@@ -19,9 +22,14 @@ down:
 check:
 	$(RUN_TOOLBOX) python3 /lab/runner/run_checks.py
 
-# Build the tools image (third-party scanners, client stacks; first build ~10 min)
+# Get the tools image (third-party scanners, client stacks): pulled, or built (~10 min)
+# with BUILD=1 or when it cannot be pulled
 tools:
-	docker compose --profile tools build tools
+	$(if $(BUILD),,docker compose --profile tools pull tools ||) docker compose --profile tools build tools
+
+# Update both prebuilt images to the newest published version
+pull:
+	docker compose --profile tools pull certgen tools
 
 # Score every third-party tool against ground truth -> results/tools-*.md
 eval:

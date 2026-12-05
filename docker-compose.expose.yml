@@ -19,7 +19,7 @@ services:
   # SSH observer: logs the key exchange every SSH client negotiates (OpenSSH 10 defaults).
   # Login is impossible (no users with passwords or keys); the handshake is all we need.
   ssh-observer:
-    image: pqc-readiness-lab:local
+    image: ${LAB_IMAGE:-ghcr.io/ocatak/pqc-readiness-lab:latest}
     pull_policy: never
     restart: unless-stopped
     command: ["sh", "-c", "ssh-keygen -A >/dev/null && exec /usr/sbin/sshd -D -e -o LogLevel=DEBUG1 -o PerSourcePenalties=no -o MaxStartups=1000 -o LoginGraceTime=15"]

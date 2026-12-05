@@ -53,17 +53,25 @@ Requirements: Docker with Compose v2 (Docker Desktop on macOS/Windows works; arm
 
 ```sh
 cp Makefile.example Makefile   # first time only
-make up          # build the server image, create the lab PKI, start all servers
+make up          # get the server image, create the lab PKI, start all servers
 make check       # baseline checker vs ground truth
-make tools       # build the tools image (first time ~10 min)
+make tools       # get the tools image
 make all         # check + eval + clients + code + cbom
 make down
 ```
+
+Both images are prebuilt for amd64 and arm64 and pulled from GitHub Container Registry
+(`ghcr.io/ocatak/pqc-readiness-lab` and `ghcr.io/ocatak/pqc-readiness-lab-tools`), so nothing
+has to be compiled. `make pull` updates them to the newest version. To build them yourself from
+`images/` (for example after changing a Dockerfile), add `BUILD=1`: `make up BUILD=1`,
+`make tools BUILD=1` (the tools image takes about 10 minutes). If an image cannot be pulled,
+it is built automatically.
 
 ## Layout
 
 ```
 docker-compose.yml     all services (servers, toolbox, tools)
+.github/workflows/     builds and publishes the two images (amd64 + arm64)
 docker-compose.expose.yml  expose mode for the client observers
 ground-truth.yaml      expected result for every server case
 code-ground-truth.yaml planted findings for code scanners
@@ -86,10 +94,21 @@ results/               output of every run
 
 Every image records its component versions in `/etc/pqc-lab-versions` (`make versions`), and
 every results file includes them. Third-party tools are pinned by version or commit in
-`images/tools/Dockerfile`. For a published run, also pin the base image:
+`images/tools/Dockerfile`.
+
+The published images are built by `.github/workflows/images.yml` and tagged `latest` (main
+branch), `sha-<commit>`, and with every release tag. To rerun with exactly the images of a
+release or commit, select them by tag:
 
 ```sh
-DEBIAN_IMAGE=debian:trixie-slim@sha256:<digest> docker compose build
+LAB_IMAGE=ghcr.io/ocatak/pqc-readiness-lab:<tag> \
+TOOLS_IMAGE=ghcr.io/ocatak/pqc-readiness-lab-tools:<tag> make up all
+```
+
+When building locally, you can also pin the base image:
+
+```sh
+DEBIAN_IMAGE=debian:trixie-slim@sha256:<digest> make up tools BUILD=1
 ```
 
 ## Status

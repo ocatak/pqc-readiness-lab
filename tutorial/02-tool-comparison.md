@@ -4,7 +4,7 @@ Every server in the lab has a known correct answer (`ground-truth.yaml`). Runnin
 against it shows what each tool can see, what it misses, and where it is wrong.
 
 ```sh
-make tools    # once: builds the tools image (~10 minutes)
+make tools    # once: pulls the prebuilt tools image (BUILD=1 builds it, ~10 minutes)
 make eval     # runs every tool against every case -> results/tools-<time>.md / .json / .csv
 ```
 

@@ -18,6 +18,7 @@ on your production server may support fewer groups.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -26,7 +27,7 @@ from pathlib import Path
 
 LAB = Path(__file__).resolve().parent.parent
 NETWORK = "pqclab-labnet"
-IMAGE = "pqc-readiness-lab:local"
+IMAGE = os.environ.get("LAB_IMAGE", "ghcr.io/ocatak/pqc-readiness-lab:latest")  # as in docker-compose.yml
 
 NGINX_KEYS = ["ssl_protocols", "ssl_ecdh_curve", "ssl_ciphers", "ssl_prefer_server_ciphers",
               "ssl_conf_command", "ssl_session_tickets"]
