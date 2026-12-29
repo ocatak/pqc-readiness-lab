@@ -61,7 +61,7 @@ integrates, and what each tool can and cannot see. Versions are the ones pinned 
 - Large-scale TLS readiness scans: arXiv 2606.16473 (32,011 domains), arXiv 2611.09707 (X25519MLKEM768 in 2.6% of connections)
 - *Operationalising Post Quantum TLS* (arXiv 2605.17955): zero hybrid adoption in 8,443 public nginx configs
 
-## 6. Observations from validating the adapters (my test run before your Docker run)
+## 6. Observations from validating the adapters (before the first Docker run)
 
 These come from the local validation environment (OpenSSL 3.5.10, tools as listed). Your
 `make eval` results are the ones to report.

@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --bg:#fff; --fg:#1c2430; --dim:#566173; --line:#d9dfe7; --soft:#f3f6f9; --link:#0a5fa8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171e; --fg:#e4e9f0; --dim:#a0acbb; --line:#2d3743; --soft:#1b222b; --link:#7cbcf5; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+a { color:var(--link); }
+header, footer, .wrap { max-width:1120px; margin:0 auto; padding:16px 20px; }
+header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; font-size:1.1rem; color:var(--fg); text-decoration:none; }
+.links a { margin-left:16px; }
+.wrap { display:grid; grid-template-columns:200px minmax(0,1fr); gap:40px; }
+nav { padding-top:20px; }
+nav a { display:block; padding:6px 10px; border-radius:6px; color:var(--dim); text-decoration:none; }
+nav a:hover { color:var(--fg); }
+nav a[aria-current] { background:var(--soft); color:var(--fg); font-weight:600; }
+h1 { font-size:2rem; line-height:1.25; text-wrap:balance; }
+h2 { margin-top:2.4em; padding-top:.6em; border-top:1px solid var(--line); line-height:1.3; }
+h3 { margin-top:1.8em; line-height:1.35; }
+main p, main li { max-width:75ch; overflow-wrap:break-word; }
+main table { display:block; overflow-x:auto; border-collapse:collapse; font-size:.93rem; }
+th, td { padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+code { font:.88em ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--soft); padding:.15em .35em; border-radius:4px; }
+pre { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; line-height:1.5; }
+pre code { background:none; padding:0; }
+blockquote { margin-left:0; padding-left:16px; border-left:3px solid var(--line); color:var(--dim); }
+footer { border-top:1px solid var(--line); color:var(--dim); margin-top:40px; }
+@media (max-width:760px) {
+  .wrap { display:block; }
+  nav { display:flex; flex-wrap:wrap; gap:4px; padding-top:0; }
+  h1 { font-size:1.6rem; }
+}

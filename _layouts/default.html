@@ -1,0 +1,73 @@
+{%- assign repo = "https://github.com/" | append: site.repository -%}
+{%- assign tree = repo | append: "/tree/main/results/" -%}
+{%- assign blob = repo | append: "/blob/main/LICENSE" -%}
+{%- assign results_link = 'href="' | append: tree -%}
+{%- assign license_link = 'href="' | append: blob | append: '"' -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="Plain-text summary for AI assistants">
+  {%- if jekyll.environment == "production" and site.analytics_id %}
+  <!-- Google Analytics (same property as www.ozgurcatak.net; off in local builds) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.analytics_id }}');
+  </script>
+  {%- endif %}
+  {%- if page.home %}
+  <meta name="citation_title" content="Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools">
+  <meta name="citation_author" content="Catak, Ferhat Ozgur">
+  <meta name="citation_author" content="Kuzlu, Murat">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_arxiv_id" content="2612.35590">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.35590">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "PQC Readiness Lab",
+    "description": {{ site.description | jsonify }},
+    "url": "{{ '/' | absolute_url }}",
+    "codeRepository": "{{ repo }}",
+    "license": "https://opensource.org/license/mit",
+    "author": {"@type": "Person", "@id": "https://www.ozgurcatak.net/#person", "name": "Ferhat Ozgur Catak", "url": "https://www.ozgurcatak.net/"},
+    "citation": {
+      "@type": "ScholarlyArticle",
+      "headline": "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools",
+      "author": [{"@type": "Person", "name": "Ferhat Ozgur Catak"}, {"@type": "Person", "name": "Murat Kuzlu"}],
+      "datePublished": "2026-12-21",
+      "url": "https://arxiv.org/abs/2612.35590"
+    }
+  }
+  </script>
+  {%- endif %}
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ '/' | relative_url }}">PQC Readiness Lab</a>
+    <span class="links"><a href="https://arxiv.org/abs/2612.35590">Paper</a> <a href="{{ repo }}">GitHub</a></span>
+  </header>
+  <div class="wrap">
+    <nav aria-label="Pages">
+      {%- assign items = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
+      {%- for p in items %}
+      <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav }}</a>
+      {%- endfor %}
+    </nav>
+    <main>
+{{ content | replace: 'href="results/', results_link | replace: 'href="LICENSE"', license_link }}
+    </main>
+  </div>
+  <footer>
+    <a href="https://www.ozgurcatak.net/">Ferhat Özgur Catak</a>, University of Stavanger ·
+    <a href="{{ blob }}">MIT License</a>{% if site.analytics_id %} · Visitor statistics by Google Analytics{% endif %}
+  </footer>
+</body>
+</html>

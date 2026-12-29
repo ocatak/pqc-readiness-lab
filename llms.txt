@@ -1,0 +1,31 @@
+# PQC Readiness Lab
+
+> Open-source Docker testbed that measures how accurately post-quantum cryptography (PQC) migration tools detect ML-KEM key exchange in TLS, SSH and MQTT services, and what a cryptography bill of materials (CBOM) misses. Created by Ferhat Ozgur Catak, University of Stavanger. MIT License.
+
+Key findings, measured on 3 December 2026 on 16 server configurations with 108 known properties:
+
+- 13 of the 16 services support post-quantum key exchange, but the combined CBOM of 112 assets listed no post-quantum algorithm.
+- Accuracy (correct answers / answers given) and coverage (answers given / applicable properties): testssl.sh 3.3dev 100% / 88%; sslyze 7.0.0 100% / 85%; ssh-audit 3.9.0 (SSH only) 100% / 100%; pqaudit 0.4.0 98% / 88%; qprobe 0.12.0 96% / 48%; pqcscan 0.8.0 95% / 53%; nmap 7.95 75% / 69%; sslscan 2.1.5 62% / 88%.
+- nmap 7.95 and sslscan 2.1.5 did not report post-quantum groups on any post-quantum TLS server they were scored on. nmap did list post-quantum SSH key exchange correctly.
+- 6 of 8 client stacks in the lab negotiated post-quantum key exchange by default; wget (GnuTLS) and Java 21 did not.
+
+Results depend on tool versions and may differ in newer releases.
+
+## Paper
+
+- [Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools](https://arxiv.org/abs/2612.35590): F. O. Catak and M. Kuzlu, arXiv:2612.35590, 2026. Please cite this paper and the repository.
+
+## Documentation
+
+- [Overview, findings and FAQ](https://www.ozgurcatak.net/pqc-readiness-lab/)
+- [Check post-quantum TLS and SSH by hand with OpenSSL](https://www.ozgurcatak.net/pqc-readiness-lab/tutorial/01-manual-checks.html)
+- [Compare PQC assessment tools against ground truth](https://www.ozgurcatak.net/pqc-readiness-lab/tutorial/02-tool-comparison.html)
+- [Which clients offer post-quantum key exchange by default?](https://www.ozgurcatak.net/pqc-readiness-lab/tutorial/03-client-side.html)
+- [Code scanning and CBOM](https://www.ozgurcatak.net/pqc-readiness-lab/tutorial/04-code-and-cbom.html)
+- [Test your own nginx, OpenSSH or Mosquitto](https://www.ozgurcatak.net/pqc-readiness-lab/tutorial/05-test-your-own-systems.html)
+- [Survey of PQC migration tools, libraries and standards](https://www.ozgurcatak.net/pqc-readiness-lab/docs/tool-landscape.html)
+
+## Source
+
+- [GitHub repository](https://github.com/ocatak/pqc-readiness-lab)
+- [Archived results used in the paper](https://github.com/ocatak/pqc-readiness-lab/tree/main/results/paper-commag-2027)

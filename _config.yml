@@ -1,0 +1,88 @@
+# GitHub Pages site: https://www.ozgurcatak.net/pqc-readiness-lab/
+# Built by GitHub from README.md, tutorial/ and docs/ on every push to main.
+title: PQC Readiness Lab
+description: >-
+  Docker testbed that measures how accurately post-quantum cryptography (PQC) migration tools
+  detect ML-KEM in TLS, SSH and MQTT, and what a cryptography bill of materials misses.
+url: https://www.ozgurcatak.net
+baseurl: /pqc-readiness-lab
+repository: ocatak/pqc-readiness-lab
+lang: en
+analytics_id: G-FW8MWV7WQC  # remove this line in forks
+author:
+  name: Ferhat Ozgur Catak
+  url: https://www.ozgurcatak.net/
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Page titles and descriptions live here so the Markdown files stay clean on GitHub.
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+  - scope: {path: README.md}
+    values:
+      title: Testbed for post-quantum cryptography migration tools
+      nav: Overview
+      nav_order: 1
+      home: true
+  - scope: {path: tutorial/01-manual-checks.md}
+    values:
+      title: Check post-quantum TLS and SSH by hand with OpenSSL
+      description: How to test a server for ML-KEM and X25519MLKEM768 key exchange with OpenSSL 3.5 and a few lines of Python.
+      nav: 1. Manual checks
+      nav_order: 2
+  - scope: {path: tutorial/02-tool-comparison.md}
+    values:
+      title: Compare PQC assessment tools against ground truth
+      description: Run testssl.sh, sslyze, pqcscan, pqaudit, qprobe, ssh-audit, nmap and sslscan against servers with known post-quantum settings.
+      nav: 2. Tool comparison
+      nav_order: 3
+  - scope: {path: tutorial/03-client-side.md}
+    values:
+      title: Which clients offer post-quantum key exchange by default?
+      description: Measure whether OpenSSL, curl, wget, Python, Node.js, Go, Java and OpenSSH clients offer hybrid ML-KEM by default.
+      nav: 3. Client side
+      nav_order: 4
+  - scope: {path: tutorial/04-code-and-cbom.md}
+    values:
+      title: Code scanning and a cryptography bill of materials (CBOM)
+      description: Find quantum-vulnerable cryptography in source code and build a combined CycloneDX CBOM from endpoint, certificate and code scans.
+      nav: 4. Code and CBOM
+      nav_order: 5
+  - scope: {path: tutorial/05-test-your-own-systems.md}
+    values:
+      title: Test your own nginx, OpenSSH or Mosquitto for PQC
+      description: Check your own nginx, sshd and Mosquitto settings for post-quantum key exchange before deploying them, and log what real clients negotiate.
+      nav: 5. Your own systems
+      nav_order: 6
+  - scope: {path: docs/tool-landscape.md}
+    values:
+      title: PQC migration tools, libraries and standards (December 2026)
+      description: Survey of post-quantum cryptography scanners, CBOM and inventory tools, library support for ML-KEM, and the relevant standards.
+      nav: Tool landscape
+      nav_order: 7
+
+exclude:
+  - ca
+  - clients
+  - code-samples
+  - custom
+  - examples
+  - images
+  - results
+  - runner
+  - scripts
+  - servers
+  - docker-compose.yml
+  - docker-compose.expose.yml
+  - ground-truth.yaml
+  - code-ground-truth.yaml
+  - Makefile
+  - Makefile.example
+  - LICENSE
+  - CITATION.cff
