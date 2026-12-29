@@ -203,13 +203,17 @@ class Pqaudit:
             return {}, {"error": f"unparseable output (rc={rc})", "tail": out[-800:]}
         if tr.get("error"):
             return {}, {"error": tr["error"]}
-        kinds, hrr_groups = [], []
+        kinds, hrr_groups, pqc_groups = [], [], []
         for f in tr.get("findings") or []:
             k = f.get("kind")
             name = next(iter(k)) if isinstance(k, dict) else k
             kinds.append(name)
             if name == "HybridKeyExchangeHrrRequired":
                 hrr_groups.append(((k[name] or {}).get("group") or {}).get("name"))
+            elif name == "PqcSupportedButClassicalNegotiated":
+                # PQA016: the default offer ended in a classical group, but the PQC-only probe
+                # succeeded, so pqaudit does report post-quantum support
+                pqc_groups.append(((k[name] or {}).get("pqc_group") or {}).get("name"))
         ng = tr.get("negotiated_group") or {}
         suite = (tr.get("negotiated_suite") or {}).get("id") or 0
         dg = tr.get("downgrade")
@@ -221,8 +225,8 @@ class Pqaudit:
         obs = {
             "tls13": is13,
             "tls12": tls12,
-            "hybrid_mlkem": ng.get("name") == lc.HYBRID,
-            "pq_any": bool(ng.get("is_pqc")) if ng else None,
+            "hybrid_mlkem": lc.HYBRID in [ng.get("name"), *pqc_groups],
+            "pq_any": bool(ng.get("is_pqc") or pqc_groups) if ng else None,
             # lab field = HRR to X25519MLKEM768 specifically (pqaudit also reports HRR to other hybrids)
             "hrr_to_hybrid": lc.HYBRID in hrr_groups,
             "classical_client_ok": bool(tr.get("classical_fallback"))
@@ -230,6 +234,7 @@ class Pqaudit:
             "cert_sig": lc.sig_family(leaf.get("algorithm")),
         }
         return obs, {"negotiated_group": ng, "downgrade": dg, "findings": kinds, "hrr_groups": hrr_groups,
+                     "pqc_groups": pqc_groups,
                      "score": (tr.get("score") or {}).get("total")}
 
 

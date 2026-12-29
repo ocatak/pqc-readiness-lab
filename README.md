@@ -26,11 +26,15 @@ Measured on 3 December 2026 on 16 server configurations with 108 known propertie
 | testssl.sh | 3.3dev | 100% | 88% |
 | sslyze | 7.0.0 | 100% | 85% |
 | ssh-audit (SSH only) | 3.9.0 | 100% | 100% |
-| pqaudit | 0.4.0 | 98% | 88% |
+| pqaudit | 0.4.0 | 99% | 88% |
 | qprobe | 0.12.0 | 96% | 48% |
 | pqcscan | 0.8.0 | 95% | 53% |
 | nmap | 7.95 | 75% | 69% |
 | sslscan | 2.1.5 | 62% | 88% |
+
+Correction, 29 December 2026: pqaudit's accuracy is 99%, not 98% as first published here and in
+version 1 of the paper. Our adapter had ignored its correct report on the pure ML-KEM server
+([details](results/paper-commag-2027/)).
 
 - **Client defaults differ on the same machine.** 6 of 8 client stacks in the lab negotiated
   post-quantum key exchange by default; wget (GnuTLS) and Java 21 did not.

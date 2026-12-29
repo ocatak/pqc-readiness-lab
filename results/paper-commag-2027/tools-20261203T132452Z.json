@@ -1,4 +1,5 @@
 {
+  "correction": "2026-12-29: pqaudit pq_any on tls-pure-mlkem rescored from wrong to correct; see README.md",
   "timestamp_utc": "20261203T132452Z",
   "versions": {
     "python": "3.13.5",
@@ -5675,11 +5676,11 @@
       "version": "pqaudit 0.4.0",
       "homepage": "https://github.com/YasogaN/pqaudit",
       "summary": {
-        "correct": 82,
-        "wrong": 2,
+        "correct": 83,
+        "wrong": 1,
         "not_reported": 12,
         "total": 96,
-        "accuracy": 0.976,
+        "accuracy": 0.988,
         "coverage": 0.875
       },
       "results": [
@@ -6399,7 +6400,7 @@
             "tls13": true,
             "tls12": true,
             "hybrid_mlkem": false,
-            "pq_any": false,
+            "pq_any": true,
             "hrr_to_hybrid": false,
             "classical_client_ok": true,
             "cert_sig": "ecdsa"
@@ -6453,9 +6454,9 @@
               "observed": null
             },
             "pq_any": {
-              "status": "wrong",
+              "status": "correct",
               "expected": true,
-              "observed": false
+              "observed": true
             },
             "hrr_to_hybrid": {
               "status": "correct",

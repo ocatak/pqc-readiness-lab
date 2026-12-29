@@ -483,7 +483,7 @@ pqaudit,pqaudit 0.4.0,tls-pure-mlkem,tls13,correct,True,True
 pqaudit,pqaudit 0.4.0,tls-pure-mlkem,tls12,correct,True,True
 pqaudit,pqaudit 0.4.0,tls-pure-mlkem,hybrid_mlkem,correct,False,False
 pqaudit,pqaudit 0.4.0,tls-pure-mlkem,pq_groups,not_reported,"['MLKEM1024', 'MLKEM768']",
-pqaudit,pqaudit 0.4.0,tls-pure-mlkem,pq_any,wrong,True,False
+pqaudit,pqaudit 0.4.0,tls-pure-mlkem,pq_any,correct,True,True
 pqaudit,pqaudit 0.4.0,tls-pure-mlkem,hrr_to_hybrid,correct,False,False
 pqaudit,pqaudit 0.4.0,tls-pure-mlkem,classical_client_ok,correct,True,True
 pqaudit,pqaudit 0.4.0,tls-pure-mlkem,cert_sig,correct,ecdsa,ecdsa

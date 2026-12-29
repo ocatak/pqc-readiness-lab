@@ -73,11 +73,13 @@ These come from the local validation environment (OpenSSL 3.5.10, tools as liste
 - qprobe reported the P-256 hybrid and pure ML-KEM servers as classical key exchange (it only
   tests X25519MLKEM768) and gave the ML-DSA server a readiness score of 100 after its hybrid probe
   failed.
-- pqaudit (default NIST profile) reported the CNSA-style P-384 + ML-KEM-1024 server and the pure
-  ML-KEM server as classical: its default offer does not include those groups.
+- pqaudit reported the CNSA-style P-384 + ML-KEM-1024 server as classical. On the pure ML-KEM
+  server it negotiated X25519 but correctly reported that ML-KEM-768 is supported (PQA016).
+  *Corrected 29 December 2026: this survey first said that pqaudit had missed the pure ML-KEM
+  server. That was an error in our adapter.*
 - Only pqaudit and the baseline detect a server that forces a HelloRetryRequest to hybrid.
 - Overall pattern: **testssl.sh and sslyze 7.0 enumerate every PQ group; the newer PQC-specific
-  tools (pqcscan, pqaudit, qprobe) mostly test X25519MLKEM768 and call other PQ servers classical.**
+  tools (pqcscan, pqaudit, qprobe) each missed post-quantum support on at least one server.**
 - nmap `ssl-enum-ciphers` and Ubuntu's sslscan 2.1.2 report no PQ group anywhere; sslscan also
   misreports TLS 1.3 on hybrid-only and ML-DSA servers and TLS 1.2 on the pure ML-KEM server.
 - Client defaults: OpenSSL 3.5, curl, Python, Node and Go negotiated X25519MLKEM768; Java 21 stayed

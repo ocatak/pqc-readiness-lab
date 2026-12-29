@@ -5,7 +5,8 @@
 Key findings, measured on 3 December 2026 on 16 server configurations with 108 known properties:
 
 - 13 of the 16 services support post-quantum key exchange, but the combined CBOM of 112 assets listed no post-quantum algorithm.
-- Accuracy (correct answers / answers given) and coverage (answers given / applicable properties): testssl.sh 3.3dev 100% / 88%; sslyze 7.0.0 100% / 85%; ssh-audit 3.9.0 (SSH only) 100% / 100%; pqaudit 0.4.0 98% / 88%; qprobe 0.12.0 96% / 48%; pqcscan 0.8.0 95% / 53%; nmap 7.95 75% / 69%; sslscan 2.1.5 62% / 88%.
+- Accuracy (correct answers / answers given) and coverage (answers given / applicable properties): testssl.sh 3.3dev 100% / 88%; sslyze 7.0.0 100% / 85%; ssh-audit 3.9.0 (SSH only) 100% / 100%; pqaudit 0.4.0 99% / 88%; qprobe 0.12.0 96% / 48%; pqcscan 0.8.0 95% / 53%; nmap 7.95 75% / 69%; sslscan 2.1.5 62% / 88%.
+- Correction, 29 December 2026: pqaudit accuracy is 99%, not 98% as in version 1 of the paper. pqaudit correctly reported the pure ML-KEM server; its one wrong answer was on the server offering SecP384r1MLKEM1024.
 - nmap 7.95 and sslscan 2.1.5 did not report post-quantum groups on any post-quantum TLS server they were scored on. nmap did list post-quantum SSH key exchange correctly.
 - 6 of 8 client stacks in the lab negotiated post-quantum key exchange by default; wget (GnuTLS) and Java 21 did not.
 
