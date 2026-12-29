@@ -1,12 +1,39 @@
-# PQC Readiness Lab
+# PQC Readiness Lab: a testbed for post-quantum cryptography migration tools
 
-A Docker testbed for learning, demonstrating and **evaluating** post-quantum migration checks.
+PQC Readiness Lab is an open-source Docker testbed for learning, demonstrating and **evaluating**
+post-quantum cryptography (PQC) migration checks. It measures how accurately scanners such as
+testssl.sh, sslyze, ssh-audit and nmap detect post-quantum key exchange (ML-KEM, X25519MLKEM768)
+in TLS, SSH and MQTT services, and what a cryptography bill of materials (CBOM) misses.
 Every server in the lab is deliberately configured, so the correct answer for each one is known
 in advance (`ground-truth.yaml`). Real tools are run against the lab and scored.
 
 Author: Ferhat Özgur Catak, University of Stavanger
 
 Paper: [arXiv:2612.35590](https://arxiv.org/abs/2612.35590)
+
+## Key findings
+
+Measured on 3 December 2026 on 16 server configurations with 108 known properties
+([archived results](results/paper-commag-2027/), [paper](https://arxiv.org/abs/2612.35590)):
+
+- **The inventory missed the migration.** 13 of the 16 services support post-quantum key exchange,
+  but the combined CBOM of 112 assets listed no post-quantum algorithm.
+- **Tools disagree.** Accuracy is the share of reported answers that were correct; coverage is the
+  share of applicable properties the tool reported at all.
+
+| Tool | Version | Accuracy | Coverage |
+|---|---|---|---|
+| testssl.sh | 3.3dev | 100% | 88% |
+| sslyze | 7.0.0 | 100% | 85% |
+| ssh-audit (SSH only) | 3.9.0 | 100% | 100% |
+| pqaudit | 0.4.0 | 98% | 88% |
+| qprobe | 0.12.0 | 96% | 48% |
+| pqcscan | 0.8.0 | 95% | 53% |
+| nmap | 7.95 | 75% | 69% |
+| sslscan | 2.1.5 | 62% | 88% |
+
+- **Client defaults differ on the same machine.** 6 of 8 client stacks in the lab negotiated
+  post-quantum key exchange by default; wget (GnuTLS) and Java 21 did not.
 
 ## What is in the lab
 
@@ -119,6 +146,42 @@ DEBIAN_IMAGE=debian:trixie-slim@sha256:<digest> make up tools BUILD=1
   were validated against OpenSSL 3.5.10 test servers before the first Docker run of this version.
 - Not covered yet: IKEv2/IPsec, SMTP STARTTLS servers, OPC UA, QUIC, composite certificates,
   SonarQube-based code scanning (see `docs/tool-landscape.md`).
+
+## Frequently asked questions
+
+### How do I check whether a server supports post-quantum TLS?
+
+With OpenSSL 3.5 or newer, offer only the hybrid group and see whether the handshake succeeds:
+
+```sh
+openssl s_client -connect example.org:443 -tls1_3 -groups X25519MLKEM768 </dev/null
+```
+
+This tests one group only. A server can fail it and still support another post-quantum group,
+such as SecP256r1MLKEM768 or SecP384r1MLKEM1024. In our tests, testssl.sh 3.3dev and sslyze 7.0.0
+identified every post-quantum TLS group correctly.
+
+### How do I check whether an SSH server supports post-quantum key exchange?
+
+Run `ssh-audit <host>` and look for `mlkem768x25519-sha256` or `sntrup761x25519-sha512` in the
+key-exchange list. In our tests, ssh-audit 3.9.0 was correct on all four SSH configurations.
+
+### Can nmap or sslscan detect ML-KEM in TLS?
+
+Not in the versions we tested. nmap 7.95 and sslscan 2.1.5 did not report the post-quantum groups
+on any of the post-quantum TLS servers they were scored on. nmap did list post-quantum SSH key
+exchange correctly.
+
+### Does a CBOM show my post-quantum migration status?
+
+Not necessarily. In our experiment, the merged CBOM from qprobe, CBOMkit-theia and qscan contained
+no post-quantum algorithm, although 13 of the 16 services supported post-quantum key exchange.
+Compare the inventory with direct endpoint tests.
+
+### Can I test my own nginx, OpenSSH or Mosquitto configuration?
+
+Yes: `make test-config CONFIG=/path/to/nginx.conf`. See
+[Test your own systems](tutorial/05-test-your-own-systems.md).
 
 ## License and citation
 

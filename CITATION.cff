@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite the paper and the repository."
+type: software
+title: "PQC Readiness Lab"
+abstract: "Ground-truth Docker testbed for evaluating post-quantum cryptography (PQC) migration and readiness tools across TLS, SSH, MQTT, client stacks, source code and CBOM."
+authors:
+  - family-names: Catak
+    given-names: Ferhat Ozgur
+    affiliation: "University of Stavanger"
+license: MIT
+repository-code: "https://github.com/ocatak/pqc-readiness-lab"
+url: "https://arxiv.org/abs/2612.35590"
+keywords:
+  - post-quantum cryptography
+  - PQC migration
+  - ML-KEM
+  - X25519MLKEM768
+  - TLS
+  - SSH
+  - CBOM
+  - cryptographic inventory
+preferred-citation:
+  type: article
+  title: "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools"
+  authors:
+    - family-names: Catak
+      given-names: Ferhat Ozgur
+    - family-names: Kuzlu
+      given-names: Murat
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.35590"
+  url: "https://arxiv.org/abs/2612.35590"
