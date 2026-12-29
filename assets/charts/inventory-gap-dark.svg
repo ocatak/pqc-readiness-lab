@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="t">The servers support post-quantum, but the inventory misses it</title><desc id="d">13 of 16 servers support post-quantum key exchange. 0 of the 66 algorithm entries in the combined inventory are post-quantum.</desc><rect width="720" height="306" rx="8" fill="#191919"/><text x="24" y="38" font-size="19" fill="#efefef" text-anchor="start" font-weight="600">The servers support post-quantum, but the inventory misses it</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="t">The servers support post-quantum, but the inventory misses it</title><desc id="d">13 of 16 servers support post-quantum key exchange. 0 of the 66 algorithm entries in the combined inventory are post-quantum.</desc><rect width="720" height="360" rx="8" fill="#191919"/><text x="24" y="38" font-size="19" fill="#efefef" text-anchor="start" font-weight="600">The servers support post-quantum, but the inventory misses it</text>
 <text x="24" y="61" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Each square is one server or one algorithm entry in the combined inventory (CBOM)</text>
 <text x="24" y="104" font-size="22" fill="#efefef" text-anchor="start" font-weight="600">13 of 16 servers</text>
 <text x="24" y="126" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">support post-quantum key exchange</text>
@@ -89,4 +89,7 @@
 <rect x="24" y="279" width="12" height="12" rx="3" fill="#338ced"/>
 <text x="42" y="290" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Post-quantum</text>
 <rect x="146" y="279" width="12" height="12" rx="3" fill="#4a4a4a"/>
-<text x="164" y="290" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Not post-quantum</text></svg>
+<text x="164" y="290" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Not post-quantum</text>
+<path d="M24 310H696" stroke="#303030"/>
+<text x="24" y="330" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Catak et al., &quot;Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed</text>
+<text x="24" y="346" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">for PQC Readiness Tools,&quot; arXiv:2612.35590, 2026.</text></svg>

@@ -13,6 +13,8 @@ SRC = ROOT / "results" / "paper-commag-2027"
 OUT = ROOT / "assets" / "charts"
 FONT = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"
 W = 720
+CITE = ('Catak et al., "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed',
+        'for PQC Readiness Tools," arXiv:2612.35590, 2026.')
 THEMES = {
     "light": dict(bg="#ffffff", ink="#191919", dim="#666666", line="#e7e7e7", none="#d4d4d4",
                   yes="#257de0", no="#f47230"),
@@ -62,6 +64,10 @@ class Svg:
                       f'stroke-linejoin="round"/>')
 
     def out(self):
+        self.hline(self.h + 4)
+        for i, line in enumerate(CITE):
+            self.text(24, self.h + 24 + i * 16, line, 12, "dim")
+        self.h += 54
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h}" width="{W}" height="{self.h}" '
                 f'role="img" aria-labelledby="t d" font-family="{FONT}"><title id="t">{escape(self.title)}</title>'
                 f'<desc id="d">{escape(self.desc)}</desc><rect width="{W}" height="{self.h}" rx="8" fill="{self.t["bg"]}"/>'
