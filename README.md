@@ -117,3 +117,14 @@ DEBIAN_IMAGE=debian:trixie-slim@sha256:<digest> make up tools BUILD=1
   were validated against OpenSSL 3.5.10 test servers before the first Docker run of this version.
 - Not covered yet: IKEv2/IPsec, SMTP STARTTLS servers, OPC UA, QUIC, composite certificates,
   SonarQube-based code scanning (see `docs/tool-landscape.md`).
+
+## License and citation
+
+Released under the [MIT License](LICENSE). The third-party tools installed in the images keep
+their own licenses.
+
+If you use this lab in your research, please cite this repository (with the commit or release
+you used) and the paper:
+
+> F. O. Catak and M. Kuzlu, "Can You Track Your Post-Quantum Migration? Lessons from a
+> Ground-Truth Testbed for PQC Readiness Tools," 2026.
