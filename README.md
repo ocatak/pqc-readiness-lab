@@ -14,12 +14,36 @@ Paper: [arXiv:2612.35590](https://arxiv.org/abs/2612.35590)
 ## Key findings
 
 Measured on 3 December 2026 on 16 server configurations with 108 known properties
-([archived results](results/paper-commag-2027/), [paper](https://arxiv.org/abs/2612.35590)):
+([archived results](results/paper-commag-2027/), [paper](https://arxiv.org/abs/2612.35590)).
 
-- **The inventory missed the migration.** 13 of the 16 services support post-quantum key exchange,
-  but the combined CBOM of 112 assets listed no post-quantum algorithm.
-- **Tools disagree.** Accuracy is the share of reported answers that were correct; coverage is the
-  share of applicable properties the tool reported at all.
+### The inventory missed the migration
+
+13 of the 16 services support post-quantum key exchange, but the combined CBOM of 112 assets listed
+no post-quantum algorithm among its 66 algorithm entries.
+
+<p class="chart"><a href="assets/charts/inventory-gap-light.svg"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/charts/inventory-gap-dark.svg">
+<img src="assets/charts/inventory-gap-light.svg" width="720" alt="13 of 16 servers support post-quantum key exchange, but 0 of 66 algorithm entries in the combined CBOM are post-quantum.">
+</picture></a></p>
+
+### Tools disagree about the same servers
+
+testssl.sh and sslyze were correct about post-quantum key exchange on every TLS server, and
+ssh-audit on every SSH server. The other tools gave a wrong answer or no answer on at least one post-quantum
+server.
+
+<p class="chart"><a href="assets/charts/detection-matrix-light.svg"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/charts/detection-matrix-dark.svg">
+<img src="assets/charts/detection-matrix-light.svg" width="720" alt="Grid of 16 servers and 8 tools. testssl.sh, sslyze and ssh-audit were correct on every server they cover. pqaudit missed the P-384 hybrid server, pqcscan the server with an ML-DSA certificate, and qprobe the P-256 hybrid and pure ML-KEM servers. nmap and sslscan recognised no post-quantum TLS server.">
+</picture></a></p>
+
+Tools also differ in how much they report. Accuracy is the share of reported answers that were
+correct; coverage is the share of applicable properties the tool reported at all.
+
+<p class="chart"><a href="assets/charts/tool-answers-light.svg"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/charts/tool-answers-dark.svg">
+<img src="assets/charts/tool-answers-light.svg" width="720" alt="Stacked bars showing the share of properties each tool reported correctly, reported wrongly or did not report. ssh-audit 100% correct; testssl.sh 88%; pqaudit 86%; sslyze 85%; sslscan 54%; nmap 52%; pqcscan 50%; qprobe 46%.">
+</picture></a></p>
 
 | Tool | Version | Accuracy | Coverage |
 |---|---|---|---|
@@ -32,12 +56,25 @@ Measured on 3 December 2026 on 16 server configurations with 108 known propertie
 | nmap | 7.95 | 75% | 69% |
 | sslscan | 2.1.5 | 62% | 88% |
 
+These results describe the versions tested. sslscan 2.1.5 is the Debian 13 package; newer releases
+have added post-quantum support.
+
 Correction, 29 December 2026: pqaudit's accuracy is 99%, not 98% as first published here and in
 version 1 of the paper. Our adapter had ignored its correct report on the pure ML-KEM server
 ([details](results/paper-commag-2027/)).
 
-- **Client defaults differ on the same machine.** 6 of 8 client stacks in the lab negotiated
-  post-quantum key exchange by default; wget (GnuTLS) and Java 21 did not.
+### Client defaults differ on the same machine
+
+6 of 8 client stacks in the lab negotiated post-quantum key exchange by default; wget (GnuTLS) and
+Java 21 did not. On a macOS 26 desktop, three browsers did, while the system curl and a conda Python
+did not.
+
+<p class="chart"><a href="assets/charts/client-defaults-light.svg"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/charts/client-defaults-dark.svg">
+<img src="assets/charts/client-defaults-light.svg" width="720" alt="Lab clients: OpenSSL, curl, Python, Node.js, Go and OpenSSH negotiated post-quantum key exchange; wget and Java did not. Desktop clients: Safari, Chrome and Opera did; the system curl and conda Python did not.">
+</picture></a></p>
+
+The charts are drawn from the archived results by `scripts/make_charts.py`.
 
 ## What is in the lab
 

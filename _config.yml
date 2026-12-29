@@ -23,7 +23,13 @@ plugins:
 # Page titles and descriptions live here so the Markdown files stay clean on GitHub.
 defaults:
   - scope: {path: ""}
-    values: {layout: default}
+    values:
+      layout: default
+      image:
+        path: /assets/social-preview.png
+        width: 1200
+        height: 630
+        alt: 13 of 16 servers support post-quantum key exchange, but 0 of 66 algorithm entries in the inventory are post-quantum
   - scope: {path: README.md}
     values:
       title: Testbed for post-quantum cryptography migration tools

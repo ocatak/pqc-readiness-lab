@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="t">Same computer, different answers: client defaults</title><desc id="d">6 of 8 lab clients and 3 of 5 desktop clients negotiated post-quantum key exchange by default. openssl s_client: X25519MLKEM768; curl: X25519MLKEM768; wget: prime256v1; python3 urllib: X25519MLKEM768; node https: X25519MLKEM768; go net/http: X25519MLKEM768; java HttpClient: X25519; OpenSSH client: mlkem768x25519-sha256; Safari: X25519MLKEM768; Chrome: X25519MLKEM768; Opera: X25519MLKEM768; curl 8.7.1 (system): X25519; Python 3 (conda): X25519</desc><rect width="720" height="372" rx="8" fill="#ffffff"/><text x="24" y="38" font-size="19" fill="#191919" text-anchor="start" font-weight="600">Same computer, different answers: client defaults</text>
+<text x="24" y="61" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Key exchange each client negotiated with its default settings</text>
+<text x="24" y="98" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Lab, Debian 13: 6 of 8</text>
+<path d="M24 109H336" stroke="#e7e7e7"/>
+<rect x="24" y="120" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M28.5 129.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="134" font-size="14" fill="#191919" text-anchor="start" font-weight="400">openssl s_client</text>
+<text x="336" y="134" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="24" y="146" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M28.5 155.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="160" font-size="14" fill="#191919" text-anchor="start" font-weight="400">curl</text>
+<text x="336" y="160" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="24" y="172" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M28.5 181.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="186" font-size="14" fill="#191919" text-anchor="start" font-weight="400">python3 urllib</text>
+<text x="336" y="186" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="24" y="198" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M28.5 207.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="212" font-size="14" fill="#191919" text-anchor="start" font-weight="400">node https</text>
+<text x="336" y="212" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="24" y="224" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M28.5 233.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="238" font-size="14" fill="#191919" text-anchor="start" font-weight="400">go net/http</text>
+<text x="336" y="238" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="24" y="250" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M28.5 259.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="264" font-size="14" fill="#191919" text-anchor="start" font-weight="400">OpenSSH client</text>
+<text x="336" y="264" font-size="13" fill="#666666" text-anchor="end" font-weight="400">mlkem768x25519</text>
+<rect x="24" y="276" width="18" height="18" rx="4" fill="#f47230"/>
+<path d="M29.2 281.2l7.6 7.6m0-7.6l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="290" font-size="14" fill="#191919" text-anchor="start" font-weight="400">wget</text>
+<text x="336" y="290" font-size="13" fill="#666666" text-anchor="end" font-weight="400">prime256v1</text>
+<rect x="24" y="302" width="18" height="18" rx="4" fill="#f47230"/>
+<path d="M29.2 307.2l7.6 7.6m0-7.6l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="316" font-size="14" fill="#191919" text-anchor="start" font-weight="400">java HttpClient</text>
+<text x="336" y="316" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519</text>
+<text x="384" y="98" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Desktop, macOS 26: 3 of 5</text>
+<path d="M384 109H696" stroke="#e7e7e7"/>
+<rect x="384" y="120" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M388.5 129.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="134" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Safari</text>
+<text x="696" y="134" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="384" y="146" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M388.5 155.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="160" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Chrome</text>
+<text x="696" y="160" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="384" y="172" width="18" height="18" rx="4" fill="#257de0"/>
+<path d="M388.5 181.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="186" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Opera</text>
+<text x="696" y="186" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519MLKEM768</text>
+<rect x="384" y="198" width="18" height="18" rx="4" fill="#f47230"/>
+<path d="M389.2 203.2l7.6 7.6m0-7.6l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="212" font-size="14" fill="#191919" text-anchor="start" font-weight="400">curl 8.7.1 (system)</text>
+<text x="696" y="212" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519</text>
+<rect x="384" y="224" width="18" height="18" rx="4" fill="#f47230"/>
+<path d="M389.2 229.2l7.6 7.6m0-7.6l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="238" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Python 3 (conda)</text>
+<text x="696" y="238" font-size="13" fill="#666666" text-anchor="end" font-weight="400">X25519</text>
+<rect x="25" y="343" width="16" height="16" rx="4" fill="#257de0"/>
+<path d="M28.5 351.5l3 3.2l6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="356" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Post-quantum</text>
+<rect x="147" y="343" width="16" height="16" rx="4" fill="#f47230"/>
+<path d="M151.2 347.2l7.6 7.6m0-7.6l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="356" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Classical</text></svg>
