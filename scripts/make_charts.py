@@ -13,7 +13,7 @@ SRC = ROOT / "results" / "paper-commag-2027"
 OUT = ROOT / "assets" / "charts"
 FONT = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"
 W = 720
-CITE = ('Catak et al., "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed',
+CITE = ('F. O. Catak and M. Kuzlu, "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed',
         'for PQC Readiness Tools," arXiv:2612.35590, 2026.')
 THEMES = {
     "light": dict(bg="#ffffff", ink="#191919", dim="#666666", line="#e7e7e7", none="#d4d4d4",

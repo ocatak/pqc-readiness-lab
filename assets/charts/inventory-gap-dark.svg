@@ -91,5 +91,5 @@
 <rect x="146" y="279" width="12" height="12" rx="3" fill="#4a4a4a"/>
 <text x="164" y="290" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Not post-quantum</text>
 <path d="M24 310H696" stroke="#303030"/>
-<text x="24" y="330" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Catak et al., &quot;Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed</text>
+<text x="24" y="330" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">F. O. Catak and M. Kuzlu, &quot;Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed</text>
 <text x="24" y="346" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">for PQC Readiness Tools,&quot; arXiv:2612.35590, 2026.</text></svg>
