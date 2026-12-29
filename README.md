@@ -6,6 +6,8 @@ in advance (`ground-truth.yaml`). Real tools are run against the lab and scored.
 
 Author: Ferhat Özgur Catak, University of Stavanger
 
+Paper: [arXiv:2612.35590](https://arxiv.org/abs/2612.35590)
+
 ## What is in the lab
 
 **17 server cases** on an internal Docker network (no internet access, nothing published):
@@ -127,4 +129,17 @@ If you use this lab in your research, please cite this repository (with the comm
 you used) and the paper:
 
 > F. O. Catak and M. Kuzlu, "Can You Track Your Post-Quantum Migration? Lessons from a
-> Ground-Truth Testbed for PQC Readiness Tools," 2026.
+> Ground-Truth Testbed for PQC Readiness Tools," arXiv:2612.35590, 2026.
+> <https://arxiv.org/abs/2612.35590>
+
+```bibtex
+@misc{catak2026trackpostquantummigrationlessons,
+      title={Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools},
+      author={Ferhat Ozgur Catak and Murat Kuzlu},
+      year={2026},
+      eprint={2612.35590},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2612.35590},
+}
+```

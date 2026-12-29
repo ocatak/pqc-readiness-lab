@@ -1,8 +1,8 @@
 # Results used in the IEEE Communications Magazine manuscript
 
 These are the exact result files behind the figures and numbers of the article
-"Can You See Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness
-Tools", prepared for the IEEE Communications Magazine special issue on post-quantum cryptography
+"Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness
+Tools" ([arXiv:2612.35590](https://arxiv.org/abs/2612.35590)), prepared for the IEEE Communications Magazine special issue on post-quantum cryptography
 for real-world deployment (submission deadline 15 February 2027). They were produced on 3 Dec 2026 with this repository on Debian 13.8,
 OpenSSL 3.5.9 and OpenSSH 10.0p2; every file records the exact tool versions.
 
